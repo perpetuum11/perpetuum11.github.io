@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow settings that keep merchants out of court, Povilas</title>
+  <meta name="description" content="How I designed Omnisend workflow channel settings so merchants know, and control, who receives each automated email and SMS.">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="name" href="../">Povilas</a>
+    <nav aria-label="Main">
+      <a href="../#work">Case studies</a>
+      <a href="../#about">About</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <article class="case">
+      <a class="back" href="../#work">All case studies</a>
+
+      <header class="case-header">
+        <h1>How I designed workflow settings to keep clients out of court and aligned with regulations</h1>
+        <p class="standfirst">Omnisend’s automated workflows followed sending rules merchants couldn’t see. Some were emailing people who had never consented, and one faced legal action. I made the rules visible, then gave merchants control.</p>
+        <dl class="facts">
+          <div><dt>Company</dt><dd>Omnisend</dd></div>
+          <div><dt>Role</dt><dd>Product designer, in a trifecta with a product manager and engineers</dd></div>
+          <div><dt>Platform</dt><dd>Web app</dd></div>
+        </dl>
+        <ul class="results">
+          <li><strong>Fewer complaints</strong><span>about unclear workflow behaviour, the primary goal</span></li>
+          <li><strong>No added friction</strong><span>in creating automations, the secondary goal</span></li>
+          <li><strong>1,820 merchants</strong><span>in the experiment that shaped the design</span></li>
+        </ul>
+      </header>
+
+      <div class="prose">
+        <h2>How to make your customer scared</h2>
+        <p>Picture this: you’re the owner of a small online business in the EU, and you use email marketing to drive conversions.</p>
+        <p>Occasionally, a customer complains about receiving marketing emails without giving consent. You suspect you may have made a mistake with your audience targeting. You promise yourself to be more careful next time and brush it off.</p>
+        <p>Meanwhile, some customers are complaining that they never received their order confirmations. A few even accuse you of being a scam. You assume it must be a glitch in your ecommerce platform. You investigate, but nothing seems wrong.</p>
+        <p>Then one day, you receive a warning from the national data protection agency, accusing you of multiple GDPR violations. You’re threatened with a hefty fine unless you take corrective action within a month. Now you’re scared.</p>
+        <p>“I’ve been following the regulations by the book from the start… What went wrong?”</p>
+
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/01-cover.png" alt="Cover illustration for the case study" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add image: images/workflow-settings/01-cover.png</div>
+        </figure>
+
+        <h2>Key definitions</h2>
+        <p>In Omnisend, a contact’s <b>subscription status</b> decides whether, and what type of, messages can be sent to them:</p>
+        <ul>
+          <li><b>Subscribers</b> have explicitly consented to receive marketing, usually through a subscription form or at checkout.</li>
+          <li><b>Non-subscribers</b> haven’t explicitly given consent. They’re usually created at checkout or synced from an ecommerce platform.</li>
+          <li><b>Unsubscribers</b> have explicitly revoked consent to receive any messages.</li>
+        </ul>
+        <p>Messages fall into three <b>types</b>:</p>
+        <ul>
+          <li><b>Transactional</b> messages are part of a transaction the customer started, such as order confirmations, shipping updates and password resets.</li>
+          <li><b>Promotional</b> messages promote products or offers to drive sales. They need explicit consent.</li>
+          <li><b>Non-transactional</b> messages are neither, but may carry other important information.</li>
+        </ul>
+
+        <h2>First signals and problem definition</h2>
+        <p>A customer contacted Omnisend support, saying they hadn’t known that their automated email workflows were sending messages to non-subscribed contacts. Their company was based in a region with strict email marketing regulations, and the issue led to legal action against them.</p>
+        <p>After investigating, it became clear this wasn’t an isolated incident. Many customers had the same problem, and some had built their own workarounds, such as deleting or filtering out non-subscribed contacts entirely.</p>
+
+        <h3>Finding the root cause</h3>
+        <p>Together with product engineers, I ran a workshop to find the root cause.</p>
+        <p>It was hidden email sending settings that were never shown to customers, with no easy or obvious way to change them. Customers could only infer, from knowledge base articles, who would receive messages from a particular workflow.</p>
+
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/02-duplicated-workflows.png" alt="How hidden sending settings carry over when a workflow is duplicated" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add image: images/workflow-settings/02-duplicated-workflows.png</div>
+          <figcaption>The hidden logic affects customers when they duplicate workflows and change their purpose.</figcaption>
+        </figure>
+
+        <p>These settings were also persistent: they stayed when a workflow was duplicated. Many Omnisend customers created new flows by duplicating existing ones, sometimes changing their purpose completely, while the hidden sending settings stayed the same.</p>
+
+        <h3>Goals</h3>
+        <ul>
+          <li>Limit the scope to EU, UK and Israel customers, the most regulated markets.</li>
+          <li>Focus on promotional (non-transactional) emails sent to non-subscribers.</li>
+          <li>Make sure the solution keeps customers compliant with regulations.</li>
+          <li>Keep the negative impact on email volumes as small as possible.</li>
+        </ul>
+        <p><b>Primary goal:</b> reduce customer complaints about unclear workflow behaviour caused by sending settings.</p>
+        <p><b>Secondary goal:</b> add no friction to workflow creation, keeping the same workflow creation rate.</p>
+        <div class="statement">
+          <span class="label">Problem definition, version 1</span>
+          <p>As an EU, UK or Israel merchant, I need to know which promotional emails are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.</p>
+        </div>
+
+        <h2>Do they really care?</h2>
+        <p>Together with the product manager, I mapped the assumptions behind our problem definition:</p>
+        <ul>
+          <li><b>Customers are interested in this topic.</b> “Ignorance is bliss”: many aren’t raising concerns simply because they don’t know about the issue.</li>
+          <li><b>Customers know their local regulations.</b> They understand whether they should send certain automated emails to non-subscribers.</li>
+          <li><b>Customers will freak out.</b> They may be shocked to learn they might have been non-compliant for years.</li>
+        </ul>
+        <blockquote>
+          <p>The key to considering multiple options while still moving quickly is to stop testing whole ideas, and to start testing the underlying assumptions that your ideas depend upon.</p>
+          <cite>Teresa Torres, Continuous Discovery Habits</cite>
+        </blockquote>
+
+        <h2>Will customers freak out?</h2>
+        <p>This was clearly a sensitive topic, and we needed more confidence before choosing a solution. I designed an experiment to validate or disprove our assumptions.</p>
+        <p><b>Experiment:</b> show the previously hidden email sending settings, but read-only, with no option to edit.</p>
+        <p><b>Hypotheses</b></p>
+        <ul>
+          <li>Customers interested in the topic will interact with the new settings panel.</li>
+          <li>Customers who think the settings need changing will contact support.</li>
+          <li>Customers worried that the wrong contacts get a workflow’s emails will contact support or disable the workflow.</li>
+        </ul>
+        <p><b>Metrics:</b> interaction rate with the settings panel, support questions and complaints about sending settings, and workflows disabled after interacting with the panel.</p>
+        <p><b>Audience:</b> paying customers with <span class="term" data-n="1">MRR</span> of $1,000 or more.<span class="sidenote" role="note" data-n="1">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
+
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/03-experiment-group.png" alt="Read-only sending settings shown to the experiment group" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add image: images/workflow-settings/03-experiment-group.png</div>
+          <figcaption>The design shown to the experiment group.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/04-control-group.png" alt="The workflow view customers outside the experiment saw" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add image: images/workflow-settings/04-control-group.png</div>
+          <figcaption>For comparison, the design customers outside the experiment saw.</figcaption>
+        </figure>
+
+        <p><b>Results</b></p>
+        <ul>
+          <li>1,820 customers were included in the experiment.</li>
+          <li>15% of those who saw it expanded the new settings panel.</li>
+          <li>Only two customers contacted support to clarify the settings.</li>
+          <li>One customer disabled their workflows after entering the experiment.</li>
+        </ul>
+        <p><b>Learnings</b></p>
+        <ul>
+          <li>Many participants interacted with the panel. Later, I acknowledged that interaction alone wasn’t the best sign of interest: many people may have clicked out of curiosity.</li>
+          <li>The experiment disproved our main worry, a strong negative reaction from customers.</li>
+        </ul>
+
+        <h2>Solution directions</h2>
+        <p>As the solution owner, I proposed several high-level design directions. With the other members of the <span class="term" data-n="2">trifecta</span>, we scored them with the <span class="term" data-n="3">ICE</span> method.<span class="sidenote" role="note" data-n="2">The product manager, engineering lead and designer who lead a product team together.</span><span class="sidenote" role="note" data-n="3"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span></p>
+
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/05-ice-scores.png" alt="Design directions with their ICE scores" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add image: images/workflow-settings/05-ice-scores.png</div>
+          <figcaption>High-level design directions and their ICE scores.</figcaption>
+        </figure>
+
+        <p>I chose a direction close to the experiment, which gave us high confidence: make the hidden sending settings visible, without letting users edit them.</p>
+
+        <h2>Design and iteration</h2>
+        <h3>Design limitations</h3>
+        <p>At the kick-off with product engineers, I learned about the first technical limitation: there was no easy way to tell whether the customers sending emails, or the contacts receiving them, were in the EU, UK or Israel. We had to update the problem definition.</p>
+        <div class="statement">
+          <span class="label">Problem definition, version 2</span>
+          <p>As an EU, UK or Israel merchant, I need to know which non-transactional emails are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.</p>
+        </div>
+
+        <h3>First iteration</h3>
+        <p>The automation list looked like the best place to show sending settings: at least 20% of customers visit it every week. My goal was to find visual and language cues that would catch attention and make the settings visible and understandable.</p>
+        <p>The design rested on two assumptions:</p>
+        <ul>
+          <li><b>Customers would look for sending settings in the automation list.</b> Sending settings are similar to workflow status, so showing them in the list would be visible and consistent.</li>
+          <li><b>Clear copy would attract attention.</b> Familiar terms would make the settings easier to notice and understand.</li>
+        </ul>
+        <p><b>Variation 1</b> built on terms email marketers already know, promotional, transactional and non-transactional, and which subscribers can receive each.</p>
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/06-iteration1-variation1.gif" alt="Prototype of variation 1 in the automation list" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add GIF: images/workflow-settings/06-iteration1-variation1.gif</div>
+          <figcaption>Variation 1: message-type terms in the automation list.</figcaption>
+        </figure>
+        <p><b>Variation 2</b> used subscription-status terms, subscribers and non-subscribers, because sending settings are so closely tied to them.</p>
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/07-iteration1-variation2.gif" alt="Prototype of variation 2 in the automation list" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add GIF: images/workflow-settings/07-iteration1-variation2.gif</div>
+          <figcaption>Variation 2: subscription-status terms in the automation list.</figcaption>
+        </figure>
+        <p><b>Usability testing.</b> We asked participants to identify the subscription statuses of contacts receiving emails in specific workflows. Both variations performed poorly. Instead of checking the list, every participant tried to open the workflow builder.</p>
+        <p>After a hint about where to look, one variation did slightly better: some people noticed keywords like “non-subscribers” in the list.</p>
+        <p>We also found that we couldn’t reliably tell whether a workflow was promotional. That changed the problem definition again and ruled out the first variation.</p>
+        <div class="statement">
+          <span class="label">Problem definition, version 3</span>
+          <p>As an EU, UK or Israel merchant, I need to know which non-transactional emails are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.</p>
+        </div>
+
+        <h3>Second iteration</h3>
+        <p>Next, we tested entry points for the sending settings inside the workflow builder. We explored at least five variations; two are shown below.</p>
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/08-iteration2-entry-points.gif" alt="Two entry-point variations in the workflow builder" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add GIF: images/workflow-settings/08-iteration2-entry-points.gif</div>
+          <figcaption>Two of the entry points explored in the workflow builder.</figcaption>
+        </figure>
+        <p>This iteration performed much better: the workflow builder was where people naturally expected the information.</p>
+        <p>But once participants found the settings, many were disappointed they couldn’t change them. The design gave clarity, and the lack of control was a clear source of frustration. Based on that feedback, we decided to let users change the settings.</p>
+        <div class="statement">
+          <span class="label">Problem definition, version 4</span>
+          <p>As a merchant who cares about contacts’ consent, I need to identify and manage which contacts (subscribers, non-subscribers or unsubscribers) receive automated messages, so I can comply with regulations, prevent unwanted messages and improve contact engagement.</p>
+        </div>
+
+        <h3>Final design</h3>
+        <p>The final design brought together everything we learned:</p>
+        <ul>
+          <li>The entry point sits in the workflow builder, where people expect to find this information.</li>
+          <li>The copy uses the keywords that performed best in usability testing.</li>
+          <li>Dynamic notices highlight good sending practice and SMS regulations.</li>
+        </ul>
+        <figure class="shot wide">
+          <img src="../images/workflow-settings/09-final-design.gif" alt="Walkthrough of the final workflow channel settings" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add GIF: images/workflow-settings/09-final-design.gif</div>
+          <figcaption>The final workflow channel settings in the workflow builder.</figcaption>
+        </figure>
+
+        <h2>Post-launch check</h2>
+        <p>The new settings let customers create workflows that send emails and SMS to all contacts, whatever their subscription status. That’s expected for flows like order confirmations, but we worried some customers would still make mistakes.</p>
+        <p>After launch, I manually reviewed workflows set to send emails to all contacts, checking whether the content was transactional. In a sample of 100 workflows, at least 5% had incorrect settings.</p>
+        <p>The team agreed this was acceptable, and decided to run regular checks from then on.</p>
+
+        <h2>What this taught me</h2>
+        <ul>
+          <li><b>The message type decides who should receive it.</b> Transactional, promotional and informational messages follow different rules. A system that hides those rules puts its users at risk without them knowing.</li>
+          <li><b>Hidden defaults are design decisions.</b> Settings nobody could see shaped every workflow, and they followed duplicated workflows into new purposes. Making them visible was the first fix.</li>
+          <li><b>Test the scariest assumption first.</b> A read-only experiment with 1,820 customers showed people wouldn’t panic before we gave them control.</li>
+          <li><b>Know what a metric can’t tell you.</b> 15% opened the new panel, but curiosity isn’t the same as interest.</li>
+          <li><b>Giving control means owning the mistakes.</b> At least 5% of sampled workflows were set up wrong after launch, so regular checks became part of the job.</li>
+        </ul>
+      </div>
+
+      <nav class="next-case" aria-label="Next case study">
+        <span>Next case study</span>
+        <a href="day-one-offers.html">Selling on day one without banners</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Povilas</p>
+  </footer>
+</body>
+</html>
