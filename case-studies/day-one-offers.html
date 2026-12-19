@@ -6,7 +6,9 @@
   <title>Selling on day one without banners, Povilas</title>
   <meta name="description" content="Two experiments at Surfshark on where offers belong in a new customer's first day: an onboarding checklist and a Dedicated IP setup step.">
   <link rel="stylesheet" href="../assets/fonts.css">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/notes.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -39,12 +41,6 @@
       </header>
 
       <div class="prose">
-        <figure class="shot wide">
-          <img src="../images/day-one/01-hero.png" alt="The final Dedicated IP setup step" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/01-hero.png</div>
-          <figcaption>The Dedicated IP setup step, where the free option stays the safe default.</figcaption>
-        </figure>
-
         <h2>Context</h2>
         <p>I joined Surfshark’s newly formed Upsell squad, set up to grow revenue from plan upgrades and add-ons. We had one dedicated web app developer, so we focused on the web app, where we could ship and test fastest.</p>
         <p>Our data showed that most add-on purchases happen on the first day after purchase. So day one was where we put our effort.</p>
@@ -52,7 +48,18 @@
         <h2>The problem: banner blindness</h2>
         <p><span class="term" data-n="1">Banner blindness</span> is people’s tendency to ignore page elements they perceive as ads, whether they are ads or not. It happens because people focus on what helps them finish their task.<span class="sidenote" role="note" data-n="1">Documented in usability research since the late 1990s. <a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/">Nielsen Norman Group’s eye-tracking research</a> shows it is still common.</span></p>
         <p>Our day-one offers were banners, the exact format this research describes. Making them bigger or louder wouldn’t change what they looked like.</p>
+
+        <figure class="shot wide">
+          <img src="../images/day-one/01-banners-before.png" alt="The day-one offer banners customers saw before the change" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/01-banners-before.png</div>
+          <figcaption>Before: day-one offers shown as banners.</figcaption>
+        </figure>
         <p>So instead of more visibility, I looked for ways to make offers stop looking like ads, by placing them inside what people were already doing.</p>
+
+        <div class="statement">
+          <span class="label">Hypothesis</span>
+          <p>If add-on offers blend into the page design instead of looking like banners, people won’t filter them out as ads, and more of them will notice the offer.</p>
+        </div>
 
         <h2>Round one: offers as tasks in the onboarding checklist</h2>
         <p>New customers already worked through an onboarding checklist of setup tasks. Instead of showing two banners on that page, I turned each offer into a task in the list. We A/B tested it against the existing version with two banners.</p>
@@ -84,6 +91,7 @@
         <h3>The insight</h3>
         <p><span class="term" data-n="4">Dedicated IP</span> is only valuable if you know that Surfshark uses a shared IP by default, and what that trade-off means.<span class="sidenote" role="note" data-n="4">With a <b>shared IP</b>, many VPN users appear online under the same address. A <b>dedicated IP</b> belongs to one customer only.</span> Without that, “Dedicated IP” is just a paid extra with a technical name.</p>
         <p>So I framed the offer as a setup step: a real choice between Shared IP and Dedicated IP, with a short, honest explanation of each.</p>
+        <p>I chose this option from several variations we explored in a discovery workshop with the squad. Of all of them, it was the least likely to trigger banner blindness. It also introduced the product in context and added the least friction to the flow.</p>
 
         <figure class="shot wide">
           <img src="../images/day-one/04-before-after.png" alt="The old ways to buy Dedicated IP next to the new setup step" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">

@@ -6,7 +6,9 @@
   <title>Workflow settings that keep merchants out of court, Povilas</title>
   <meta name="description" content="How I designed Omnisend workflow channel settings so merchants know, and control, who receives each automated email and SMS.">
   <link rel="stylesheet" href="../assets/fonts.css">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/notes.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -51,22 +53,8 @@
           <div class="shot-placeholder" aria-hidden="true">Add image: images/workflow-settings/01-cover.png</div>
         </figure>
 
-        <h2>Key definitions</h2>
-        <p>In Omnisend, a contact’s <b>subscription status</b> decides whether, and what type of, messages can be sent to them:</p>
-        <ul>
-          <li><b>Subscribers</b> have explicitly consented to receive marketing, usually through a subscription form or at checkout.</li>
-          <li><b>Non-subscribers</b> haven’t explicitly given consent. They’re usually created at checkout or synced from an ecommerce platform.</li>
-          <li><b>Unsubscribers</b> have explicitly revoked consent to receive any messages.</li>
-        </ul>
-        <p>Messages fall into three <b>types</b>:</p>
-        <ul>
-          <li><b>Transactional</b> messages are part of a transaction the customer started, such as order confirmations, shipping updates and password resets.</li>
-          <li><b>Promotional</b> messages promote products or offers to drive sales. They need explicit consent.</li>
-          <li><b>Non-transactional</b> messages are neither, but may carry other important information.</li>
-        </ul>
-
         <h2>First signals and problem definition</h2>
-        <p>A customer contacted Omnisend support, saying they hadn’t known that their automated email workflows were sending messages to non-subscribed contacts. Their company was based in a region with strict email marketing regulations, and the issue led to legal action against them.</p>
+        <p>A customer contacted Omnisend support, saying they hadn’t known that their automated email workflows were sending messages to <span class="term" data-n="1">non-subscribed contacts</span>.<span class="sidenote" role="note" data-n="1">A contact’s <b>subscription status</b> decides which messages they can receive. <b>Subscribers</b> explicitly consented to marketing, usually through a form or at checkout. <b>Non-subscribers</b> haven’t given consent; they’re usually created at checkout or synced from an ecommerce platform. <b>Unsubscribers</b> revoked consent to any messages.</span> Their company was based in a region with strict email marketing regulations, and the issue led to legal action against them.</p>
         <p>After investigating, it became clear this wasn’t an isolated incident. Many customers had the same problem, and some had built their own workarounds, such as deleting or filtering out non-subscribed contacts entirely.</p>
 
         <h3>Finding the root cause</h3>
@@ -84,7 +72,7 @@
         <h3>Goals</h3>
         <ul>
           <li>Limit the scope to EU, UK and Israel customers, the most regulated markets.</li>
-          <li>Focus on promotional (non-transactional) emails sent to non-subscribers.</li>
+          <li>Focus on <span class="term" data-n="2">promotional (non-transactional)</span> emails sent to non-subscribers.<span class="sidenote" role="note" data-n="2"><b>Transactional</b> messages belong to a transaction the customer started, such as order confirmations and password resets. <b>Promotional</b> messages promote products or offers and need explicit consent. <b>Non-transactional</b> messages are neither, but may carry other important information.</span></li>
           <li>Make sure the solution keeps customers compliant with regulations.</li>
           <li>Keep the negative impact on email volumes as small as possible.</li>
         </ul>
@@ -117,7 +105,7 @@
           <li>Customers worried that the wrong contacts get a workflow’s emails will contact support or disable the workflow.</li>
         </ul>
         <p><b>Metrics:</b> interaction rate with the settings panel, support questions and complaints about sending settings, and workflows disabled after interacting with the panel.</p>
-        <p><b>Audience:</b> paying customers with <span class="term" data-n="1">MRR</span> of $1,000 or more.<span class="sidenote" role="note" data-n="1">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
+        <p><b>Audience:</b> paying customers with <span class="term" data-n="3">MRR</span> of $1,000 or more.<span class="sidenote" role="note" data-n="3">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
 
         <figure class="shot wide">
           <img src="../images/workflow-settings/03-experiment-group.png" alt="Read-only sending settings shown to the experiment group" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
@@ -144,7 +132,7 @@
         </ul>
 
         <h2>Solution directions</h2>
-        <p>As the solution owner, I proposed several high-level design directions. With the other members of the <span class="term" data-n="2">trifecta</span>, we scored them with the <span class="term" data-n="3">ICE</span> method.<span class="sidenote" role="note" data-n="2">The product manager, engineering lead and designer who lead a product team together.</span><span class="sidenote" role="note" data-n="3"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span></p>
+        <p>As the solution owner, I proposed several high-level design directions. With the other members of the <span class="term" data-n="4">trifecta</span>, we scored them with the <span class="term" data-n="5">ICE</span> method.<span class="sidenote" role="note" data-n="4">The product manager, engineering lead and designer who lead a product team together.</span><span class="sidenote" role="note" data-n="5"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span></p>
 
         <figure class="shot wide">
           <img src="../images/workflow-settings/05-ice-scores.png" alt="Design directions with their ICE scores" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">

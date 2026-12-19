@@ -27,7 +27,7 @@ Use PNG for screens and GIF for flows that move. About 1600 px wide works well.
 - 09-final-design.gif
 
 **images/day-one/**
-- 01-hero.png
+- 01-banners-before.png
 - 02-checklist-desktop-mobile.png
 - 03-checklist-results.png
 - 04-before-after.png
@@ -43,15 +43,13 @@ Use PNG for screens and GIF for flows that move. About 1600 px wide works well.
 - 04-control-flow.gif
 - 05-experiment-flow.gif
 
-## Margin notes
+## Term notes
 
-Terms with a dotted magenta underline carry a numbered note in the margin (inline on narrow screens). To add one, put this right after the term inside a paragraph or list item:
+Terms with a dotted magenta underline open a short note when clicked (or tapped); clicking elsewhere or pressing Escape closes it. Without JavaScript the notes show in the margin instead. To add one, put this inside a paragraph or list item, with a number that is unique on the page:
 
 ```html
-<span class="term">BPU</span><span class="sidenote" role="note">Billing per user: …</span>
+<span class="term" data-n="6">BPU</span> … rest of the sentence.<span class="sidenote" role="note" data-n="6">Billing per user: …</span>
 ```
-
-Numbers are added automatically.
 
 ## Publishing on GitHub Pages
 

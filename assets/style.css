@@ -339,6 +339,59 @@ main { padding: 0 var(--page-pad) 6rem; }
   }
 }
 
+/* Click-to-reveal notes (assets/notes.js adds .js to <html>) */
+.js .prose { position: relative; }
+
+.js .term::after { content: none; }
+button.term {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+  text-decoration: underline dotted var(--redline);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+button.term:hover,
+button.term[aria-expanded="true"] {
+  color: var(--redline);
+  text-decoration-style: solid;
+}
+
+.js .sidenote {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  float: none;
+  width: min(20rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--redline);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(31, 38, 51, 0.14);
+}
+.js .sidenote.is-open { display: block; }
+.js .sidenote::before { content: none; }
+.js .sidenote::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: var(--arrow-x, 12px);
+  width: 10px;
+  height: 10px;
+  background: var(--paper);
+  border-left: 2px solid var(--redline);
+  border-top: 2px solid var(--redline);
+  transform: rotate(45deg);
+}
+
 /* Figures with drop-in images */
 .shot {
   margin: 2rem 0 2.25rem;
@@ -422,5 +475,7 @@ main { padding: 0 var(--page-pad) 6rem; }
 
 @media print {
   .site-header nav, .back, .next-case { display: none; }
-  .sidenote { float: none; margin: 0.5rem 0; width: auto; }
+  .sidenote,
+  .js .sidenote { display: block; position: static; float: none; margin: 0.5rem 0; width: auto; box-shadow: none; }
+  .js .sidenote::after { content: none; }
 }
