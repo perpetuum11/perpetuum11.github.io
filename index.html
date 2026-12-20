@@ -99,16 +99,20 @@ ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo oo
   (() => {
     // Portrait: one string per row, one character per cell.
     // A space is backdrop; any other character is a darkness level (0-63) in ALPHA.
-    const DATA = {"rows":["                                                IJRPUWVNPMI                                                   ","                                           FJKFGHIJJJJJJJJIHIMHG                                              ","                                        DIDCDEFGGHGGGGHHHIIIHHGFFIF                                           ","                                      IDBCDEEFFFFFFFFFEEFFGGHHHHHGEGH                                         ","                                    NGABBDDDDCCDCCCBBBBBBCDEEFFFGGGEDGC                                       ","                                  KLFAABBCBAA9999998888889ABBBCDEFFFFDBG                                      ","                                 SJEAABBAA9876666666666677788899ACDFFFCAL                                     ","                                LIEBAAA98876554444554445555566789ACDFFEBAJ                                    ","                                LDBAA9887765433344555444444556778ABCDEEDBAL                                   ","                               PECBAA99865443334556766666666677889BBCDDDCBAG                                  ","                               NECBBA98875433333456666676677777789AABCDEDBAK                                  ","                              KFDBBBA887754444445566566666656666668ABCDEDCAC                                  ","                              ODCAAA987765469BEEDA8986434444455568ABCDDCDCBBN                                 ","                              LECCAA98887768CINVVSQKGCA6447ABDJPUXWNIFEDDCBBT                                 ","                              IEDBAAAAAABCDCCDHKJJKJIGC756ACHNQQQQUTOGGGHGDDP                                 ","                           UFOGFDA899AFFEGQWaffgfdTKJKE757FEKOQTcnjfcZUQKKJDRSO                               ","                           KBACJFC889ADFVjpkqqqqoeVWKMB779FGJMZZhmqpnfojaKHDNGH                               ","                           RC89PJE8999DHQROILQQIHJNKDB9789CFHILOMLMKKJMPOLGDCEJ                               ","                           cPAkiMKAAA99ACEEEEFEEEEDB98889BDFGHHGGJIIIIIHGFGFDEQ                               ","                            J9MNUJBBA976679AABA98767899AABDFGFEDCCCDDCBBABDEEMH                               ","                            DBCFdKEBA976445777666878ABBAAABEFGGEDB9988878ACDFa                                ","                            EACGbOKCA9767534557CGECBBBACEBEPKGHIIIIFA65579CDFZ                                ","                             D9NZPJDA98775479EKKGEFFScecQPQMYgbJHIJJIB778ACDHV                                ","                              CJeQPFBA986679EKJIECEGORONLMNMOPOMJIJLKEBAADEEGU                                ","                               IfTSLECB9888BNPUPIKKLMOLJJNLNNSSPNLMNMIEDDFGHJY                                ","                                 XSMKIDDA9CLPXTXNKMQNNONXNNKKMPOLQRRSPLHHIJJLZ                                ","                                 eSOMMTUQGLSXWYimqnhhcdXYaYbdfhnqpkZUWWSQRRNPa                                ","                                 UUPOQSUSSQTYVSZildTWEJ58B8TLYZjnjZXUWXWXXURRY                                ","                                  dWUUUVSRSWacTKIHOTVUVTUXTTVSTTRJLaZYZYZZXUa                                 ","                                  bZYZabYTWZceQSCA9AAAHMLIGCGKIHHHMjbeddcccbi                                 ","                                   ebcbaZZadcZXYUHBB8BDEFFFFEEEGILXcdhgggffj                                  ","                                   kgffefeefedcbaXNJEDGJNOMKJHHJMRXbfgghihn                                   ","                                   RikghfegghgdcZYWRVPLNPRPNNTUeYXZcghghjn                                    ","                                   JHXjkhhhhifedcbYZaXVRQOOPUYacddcdnhjjlR                                    ","                                   GADFbnkhihifeeefdebZXVRUVWZeefggdfjkj                                      ","                                   C99AAHVjkjjijhifckfddcZaZadffgffhhmr                                       ","                                 NHA8767BCGTgmmkkihhkhikfffghfjiijijmdQ                                       ","                               TiiEB86666ABCEIWjoonkjjkkkjikiijkmlkWNJR                                       ","                              QfdgjMA755556ADFFGMRYadeihgghhhfdeXTOLKHR                                       ","                           XlfefghgldL54445578BDFHILORSUWWXYVUSPOOKIGGP                                       ","                        NdihihhghhhhhkiVG54455677CHJMOLLNPPPOONMMJGGGGpZS                                     ","                     PeigiiiiiiihhhhhihhkjaRF65444567AEJMPONMKJIGFFEEFthlklkY                                 ","                  OckgghhiihiiiiiihhghhhhhhhkkeXQHB55555789AABBCDCCCFPtfejjklljV                              ","             NWdhggggggghhiiiiiiiiiiihhggghhhhhhgiklhebWXSTROPKKJJKKXnqcegjjkllljjkjbP                        ","        PYdgeeee ef gggghhhiihhhhhhhiiihggggggghhhhhhgggggggghhhhikkkigdegjjjjkllkjjkkklhgWXS                 ","    Weecdddddddeefff fgg g gghggggggggh ggfff fffffffffffff ffffggghhhfdfghijiiijjjjiijjjihgghiij ZUR         "," Wfbbbbbccccdddddee feefffffffgfffffffffggffee eeeeeeeeeeeeeeeeeffffgfeefhh  ihgghiiihghiiiihggg hhg hik T    ","cbaa aaabbbbbbc   ddefeddeffeeeefeeeee eee  e edd eddddd dddddddddee ee fhg ghhgef ggggffgghhgg ffgggffg hfffR","ZZZ ZaZZaZaaaaaabcddccdd c eeedd eedddddddd eedd  dd ddc cccc  ccccddcddefeddfffeddeeee eddeffffeede ffeeffedf","ZZZZZZ ZaaaaaZZ ZZab c  bbbcdd  ccd   cccc ccddccc ccccccb b b bb bb ccd dcb ceed ccccccc cccdddddc cdeed eedd","ZZZZZZY YYZZZ Z ZZ  ZZa Za aa ccbbbc cbbb a abbcbb bbbbbbbbaa  aaa  bbbb aaaa cdc  a a b bbbbbbccbbbbbbcd bd b","  X YYYY Y YX XX YZZ Z YYYYY Z b a   ba  a ZZ ZaaaaZ aa Zaaa ZZYYYY YYYYZZZZZZ c bZZ ZZ  ZZZ ZZaaaaaZaa ab ab "," WWWWXXXXXX XXX  WXXYY  YXX XX   aZZ  Z ZZYYYY Y  ZZ YYZ YYYZZ  YXX X XX X YY Yab ZYYYYYY Y  YY Y Z YY Y ZaZZZ"," V     W W   WWWWVV  XXXXXXXWW WXY Y Y YX  XX XX XXYYXXXX  XXX X XWWW  W  WW W  Z ZXX X X  X XXXXXXXXX  XXXY Y","  U U UU VVVVV  V  U U     W VUV   XXW WW  WWW  VVV   WW   W W WW W  VV V  VV VWYYY   WWW VV WVVV VVW W   WWX "," T      TT UU    U  UTT VV    UUUUU   VV U U VV    UV  V UU    V VVVUUUUVV  U  V X  V     U UU UU   U U   UU V"," SS    S S SS     T T T T UVV  TT T VV TTT  T T TT  TT       TT  UTU T T  UTT TTUV     T     T  TTT TT    T TU"," R     R RRR RR R    SSSSS    U ST STU  S S       S RRST    SS SS TS    STTT   ST   TS  SSSS   SS  SR   S    T","QQPP PP QQ   Q Q  QQ Q       S U  TS       QQQ RRRQ QQ    R   QQ RR  R R   S         R QQQ Q   Q  RRQ Q R   R ","  O  O   OO   P PP P  P  P  Q    QR     QPP PP  P P P P  QQ         QQQP PQ RQ        P PP  P   P P     PQ Q Q"," NN N             O  O    OO  P  P  R  Q     O O             O        PP   Q Q                   O  O  O     P","         M  M              N       Q            N      N                   OP    N  O       N  N N            ","     L    L       LL         M    N           LL   LL       M        M  MM      M M        M  MM        M     ","      K  K          K             MM                                                  L                       "],"chars":" .,-:;~=+*o#%8&@","levels":[0.0,0.065,0.113,0.124,0.136,0.183,0.223,0.324,0.342,0.432,0.572,0.702,0.788,0.826,0.886,1.0]};
+    const DATA = {"rows":["                                                IJRPUWVNPMI                                                   ","                                           FJKFGHIJJJJJJJJIHIMHG                                              ","                                        DIDCDEFGGHGGGGHHHIIIHHGFFIF                                           ","                                      IDBCDEEFFFFFFFFFEEFFGGHHHHHGEGH                                         ","                                    NGABBDDDDCCDCCCBBBBBBCDEEFFFGGGEDGC                                       ","                                  KLFAABBCBAA9999998888889ABBBCDEFFFFDBG                                      ","                                 SJEAABBAA9876666666666677788899ACDFFFCAL                                     ","                                LIEBAAA98876554444554445555566789ACDFFEBAJ                                    ","                                LDBAA9887765433344555444444556778ABCDEEDBAL                                   ","                               PECBAA99865443334556766666666677889BBCDDDCBAG                                  ","                               NECBBA98875433333456666676677777789AABCDEDBAK                                  ","                              KFDBBBA887754444445566566666656666668ABCDEDCAC                                  ","                              ODCAAA987765469BEEDA8986434444455568ABCDDCDCBBN                                 ","                              LECCAA98887768CINVVSQKGCA6447ABDJPUXWNIFEDDCBBT                                 ","                              IEDBAAAAAABCDCCDHKJJKJIGC756ACHNQQQQUTOGGGHGDDP                                 ","                           UFOGFDA899AFFEGQWaffgfdTKJKE757FEKOQTcnjfcZUQKKJDRSO                               ","                           KBACJFC889ADFVjpkqqqqoeVWKMB779FGJMZZhmqpnfojaKHDNGH                               ","                           RC89PJE8999DHQROILQQIHJNKDB9789CFHILOMLMKKJMPOLGDCEJ                               ","                           cPAkiMKAAA99ACEEEEFEEEEDB98889BDFGHHGGJIIIIIHGFGFDEQ                               ","                            J9MNUJBBA976679AABA98767899AABDFGFEDCCCDDCBBABDEEMH                               ","                            DBCFdKEBA976445777666878ABBAAABEFGGEDB9988878ACDFa                                ","                            EACGbOKCA9767534557CGECBBBACEBEPKGHIIIIFA65579CDFZ                                ","                             D9NZPJDA98775479EKKGEFFScecQPQMYgbJHIJJIB778ACDHV                                ","                              CJeQPFBA986679EKJIECEGORONLMNMOPOMJIJLKEBAADEEGU                                ","                               IfTSLECB9888BNPUPIKKLMOLJJNLNNSSPNLMNMIEDDFGHJY                                ","                                 XSMKIDDA9CLPXTXNKMQNNONXNNKKMPOLQRRSPLHHIJJLZ                                ","                                 eSOMMTUQGLSXWYimqnhhcdXYaYbdfhnqpkZUWWSQRRNPa                                ","                                 UUPOQSUSSQTYVSZildTWEJ58B8TLYZjnjZXUWXWXXURRY                                ","                                  dWUUUVSRSWacTKIHOTVUVTUXTTVSTTRJLaZYZYZZXUa                                 ","                                  bZYZabYTWZceQSCA9AAAHMLIGCGKIHHHMjbeddcccbi                                 ","                                   ebcbaZZadcZXYUHBB8BDEFFFFEEEGILXcdhgggffj                                  ","                                   kgffefeefedcbaXNJEDGJNOMKJHHJMRXbfgghihn                                   ","                                   RikghfegghgdcZYWRVPLNPRPNNTUeYXZcghghjn                                    ","                                   JHXjkhhhhifedcbYZaXVRQOOPUYacddcdnhjjlR                                    ","                                   GADFbnkhihifeeefdebZXVRUVWZeefggdfjkj                                      ","                                   C99AAHVjkjjijhifckfddcZaZadffgffhhmr                                       ","                                 NHA8767BCGTgmmkkihhkhikfffghfjiijijmdQ                                       ","                               TiiEB86666ABCEIWjoonkjjkkkjikiijkmlkWNJR                                       ","                              QfdgjMA755556ADFFGMRYadeihgghhhfdeXTOLKHR                                       ","                           XlfefghgldL54445578BDFHILORSUWWXYVUSPOOKIGGP                                       ","                        NdihihhghhhhhkiVG54455677CHJMOLLNPPPOONMMJGGGGpZS                                     ","                     PeigiiiiiiihhhhhihhkjaRF65444567AEJMPONMKJIGFFEEFthlklkY                                 ","                  OckgghhiihiiiiiihhghhhhhhhkkeXQHB55555789AABBCDCCCFPtfejjklljV                              ","             NWdhggggggghhiiiiiiiiiiihhggghhhhhhgiklhebWXSTROPKKJJKKXnqcegjjkllljjkjbP                        ","        PYdgeeee ef gggghhhiihhhhhhhiiihggggggghhhhhhgggggggghhhhikkkigdegjjjjkllkjjkkklhgWXS                 ","    Weecdddddddeefff fgg g gghggggggggh ggfff fffffffffffff ffffggghhhfdfghijiiijjjjiijjjihgghiij ZUR         "," Wfbbbbbccccdddddee feefffffffgfffffffffggffee eeeeeeeeeeeeeeeeeffffgfeefhh  ihgghiiihghiiiihggg hhg hik T    ","cbaa aaabbbbbbc   ddefeddeffeeeefeeeee eee  e edd eddddd dddddddddee ee fhg ghhgef ggggffgghhgg ffgggffg hfffR","ZZZ ZaZZaZaaaaaabcddccdd c eeedd eedddddddd eedd  dd ddc cccc  ccccddcddefeddfffeddeeee eddeffffeede ffeeffedf","ZZZZZZ ZaaaaaZZ ZZab c  bbbcdd  ccd   cccc ccddccc ccccccb b b bb bb ccd dcb ceed ccccccc cccdddddc cdeed eedd","ZZZZZZY YYZZZ Z ZZ  ZZa Za aa ccbbbc cbbb a abbcbb bbbbbbbbaa  aaa  bbbb aaaa cdc  a a b bbbbbbccbbbbbbcd bd b","  X YYYY Y YX XX YZZ Z YYYYY Z b a   ba  a ZZ ZaaaaZ aa Zaaa ZZYYYY YYYYZZZZZZ c bZZ ZZ  ZZZ ZZaaaaaZaa ab ab "," WWWWXXXXXX XXX  WXXYY  YXX XX   aZZ  Z ZZYYYY Y  ZZ YYZ YYYZZ  YXX X XX X YY Yab ZYYYYYY Y  YY Y Z YY Y ZaZZZ"," V     W W   WWWWVV  XXXXXXXWW WXY Y Y YX  XX XX XXYYXXXX  XXX X XWWW  W  WW W  Z ZXX X X  X XXXXXXXXX  XXXY Y","  U U UU VVVVV  V  U U     W VUV   XXW WW  WWW  VVV   WW   W W WW W  VV V  VV VWYYY   WWW VV WVVV VVW W   WWX "," T      TT UU    U  UTT VV    UUUUU   VV U U VV    UV  V UU    V VVVUUUUVV  U  V X  V     U UU UU   U U   UU V"," SS    S S SS     T T T T UVV  TT T VV TTT  T T TT  TT       TT  UTU T T  UTT TTUV     T     T  TTT TT    T TU"," R     R RRR RR R    SSSSS    U ST STU  S S       S RRST    SS SS TS    STTT   ST   TS  SSSS   SS  SR   S    T","QQPP PP QQ   Q Q  QQ Q       S U  TS       QQQ RRRQ QQ    R   QQ RR  R R   S         R QQQ Q   Q  RRQ Q R   R ","  O  O   OO   P PP P  P  P  Q    QR     QPP PP  P P P P  QQ         QQQP PQ RQ        P PP  P   P P     PQ Q Q"," NN N             O  O    OO  P  P  R  Q     O O             O        PP   Q Q                   O  O  O     P","         M  M              N       Q            N      N                   OP    N  O       N  N N            ","     L    L       LL         M    N           LL   LL       M        M  MM      M M        M  MM        M     ","      K  K          K             MM                                                  L                       "],"chars":" .,-:;~=+*o#%8&@","levels":[0.0,0.065,0.113,0.124,0.136,0.183,0.223,0.324,0.342,0.432,0.572,0.702,0.788,0.826,0.886,1.0],"pool":".,-:_;~!^=|/+)(><7*vLT}{J?xrY[]ctzijfluy1nFIsoVhkZXCeaP43UAEwK5#pq2HbdDOSmRG%96g8BNQ&0$MW@","poolLevels":[0.065,0.113,0.124,0.136,0.152,0.183,0.223,0.255,0.265,0.324,0.335,0.335,0.342,0.371,0.371,0.372,0.372,0.426,0.432,0.436,0.441,0.449,0.46,0.46,0.462,0.464,0.465,0.471,0.477,0.488,0.488,0.493,0.494,0.502,0.502,0.506,0.518,0.518,0.529,0.53,0.531,0.536,0.552,0.558,0.563,0.572,0.589,0.613,0.618,0.618,0.625,0.629,0.637,0.641,0.641,0.652,0.665,0.666,0.671,0.685,0.686,0.695,0.698,0.702,0.707,0.707,0.716,0.722,0.723,0.724,0.734,0.743,0.751,0.761,0.767,0.776,0.788,0.794,0.798,0.808,0.826,0.845,0.849,0.853,0.886,0.894,0.95,0.99,0.991,1.0]};
     const ALPHA = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/";
     const ROWS = DATA.rows, PR = ROWS.length, PC = ROWS[0].length;
     const CHARS = DATA.chars;   // light to dark
     const LEVELS = DATA.levels; // each character's ink coverage in Geist Mono, 0-1
     const NAME = "Povilas Pečkaitis";
-    const INK = "#232323", DUST = "#a8a194", GLINT = "#b23a0c";
+    const INK = "#232323", DUST = "#a8a194";
 
-    // Shimmer: a band leaning to the right sweeps across every few seconds.
-    const SWEEP = 2600, PERIOD = 7000, LEAN = 0.45, FIRST = 700;
+    // Character swaps: every so often a cell shows a different character of
+    // about the same weight for a moment, then goes back.
+    const POOL = DATA.pool, POOL_LEVELS = DATA.poolLevels;
+    const RATE = 0.008;          // swaps per cell per second
+    const HOLD = [300, 1400];    // how long a swapped character stays, ms
+    const TICK = 90;             // ms between redraws
 
     const LUT = new Uint8Array(257);
     for (let i = 0; i <= 256; i++) {
@@ -116,6 +120,13 @@ ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo oo
       LEVELS.forEach((l, j) => { const d = Math.abs(l - i / 256); if (d < gap) { gap = d; best = j; } });
       LUT[i] = best;
     }
+    // For each level, the characters of about the same weight.
+    const ALT = LEVELS.map(v => {
+      const tol = Math.max(0.04, v * 0.12), list = [];
+      POOL_LEVELS.forEach((l, j) => { if (Math.abs(l - v) <= tol) list.push(POOL[j]); });
+      return list.length ? list : [CHARS[LEVELS.indexOf(v)]];
+    });
+    ALT[0] = POOL.slice(0, 4).split(""); // blank dust can blink into a dot or a comma
 
     const canvas = document.getElementById("art");
     const ctx = canvas.getContext("2d");
@@ -133,7 +144,7 @@ ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo oo
       return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
     }
 
-    let W, H, cw, ch, cols, rows, base, kind, glyph;
+    let W, H, cw, ch, cols, rows, kind, level, glyph, swaps = new Map();
     // kind: 0 dust, 1 portrait, 2 name letter, 3 clear space around the name
 
     function layout() {
@@ -149,7 +160,8 @@ ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo oo
       cw = ctx.measureText("0").width; ch = fs * 1.1;
       cols = Math.ceil(W / cw) + 1; rows = Math.ceil(H / ch) + 1;
       const n = cols * rows;
-      base = new Float32Array(n); kind = new Uint8Array(n); glyph = [];
+      kind = new Uint8Array(n); level = new Uint8Array(n); glyph = new Array(n);
+      swaps = new Map();
       const oc = Math.floor((cols - PC) / 2);
       const or = Math.max(0, Math.floor((rows - (PR + 3)) / 2));
       for (let r = 0; r < rows; r++) {
@@ -163,42 +175,30 @@ ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo oo
           if (pr >= 0 && pr < PR && pc >= 0 && pc < PC && ROWS[pr][pc] !== " ") {
             d = ALPHA.indexOf(ROWS[pr][pc]) / 63; kind[i] = 1;
           }
-          base[i] = d;
+          let li = LUT[Math.max(0, Math.min(256, Math.round(d * 256)))];
+          if (kind[i] === 1 && li === 0) li = 1; // the portrait never has holes
+          level[i] = li; glyph[i] = CHARS[li];
         }
       }
       const nr = Math.min(rows - 2, or + PR + 2), nc = Math.floor((cols - NAME.length) / 2);
       for (let r = nr - 1; r <= nr + 1; r++) {
         for (let c = nc - 2; c < nc + NAME.length + 2; c++) {
-          if (r >= 0 && c >= 0 && r < rows && c < cols) { kind[r * cols + c] = 3; }
+          if (r >= 0 && c >= 0 && r < rows && c < cols) { kind[r * cols + c] = 3; glyph[r * cols + c] = " "; }
         }
       }
       for (let k = 0; k < NAME.length; k++) { kind[nr * cols + nc + k] = 2; glyph[nr * cols + nc + k] = NAME[k]; }
     }
 
-    // pos: where the band's centre is, in pixels along the lean; null draws the still picture.
-    function draw(pos, step) {
+    function draw() {
       ctx.clearRect(0, 0, W, H);
-      const bw = Math.max(45, W * 0.045);
       for (let r = 0; r < rows; r++) {
         const y = r * ch + ch / 2;
         let run = "", color = null, x0 = 0;
         for (let c = 0; c < cols; c++) {
           const i = r * cols + c, k = kind[i];
-          let chr, col = null;
-          if (k === 2) { chr = glyph[i]; col = INK; }
-          else if (k === 3) { chr = " "; }
-          else {
-            let d = base[i], g = 0;
-            if (pos !== null) {
-              const z = (c * cw + r * ch * LEAN - pos) / bw;
-              g = Math.exp(-z * z);
-              if (g > 0.02) { const t = hash(i, step); d += g * (0.05 + 0.3 * t * t); }
-            }
-            let li = LUT[Math.max(0, Math.min(256, Math.round(d * 256)))];
-            if (k === 1 && li === 0) li = 1; // the portrait never has holes
-            chr = CHARS[li];
-            if (chr !== " ") col = g > 0.7 ? GLINT : (k === 1 ? INK : DUST);
-          }
+          const s = swaps.get(i);
+          const chr = s ? s.chr : glyph[i];
+          const col = chr === " " ? null : (k === 0 ? DUST : INK);
           if (col === null) { if (color !== null) run += " "; continue; }
           if (col !== color) {
             if (color !== null) { ctx.fillStyle = color; ctx.fillText(run, x0, y); }
@@ -211,24 +211,40 @@ ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo oo
       }
     }
 
-    let t0 = 0, raf = 0, stillDrawn = false;
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    function swap(now, dt) {
+      for (const [i, s] of swaps) if (s.until <= now) swaps.delete(i);
+      const n = cols * rows;
+      let count = RATE * n * dt / 1000;
+      count = Math.floor(count) + (Math.random() < count % 1 ? 1 : 0);
+      for (let k = 0; k < count; k++) {
+        const i = Math.floor(Math.random() * n), kd = kind[i];
+        if (kd > 1 || swaps.has(i)) continue;
+        const li = level[i];
+        if (kd === 0 && li === 0 && Math.random() < 0.6) continue; // keep empty dust mostly calm
+        let chr = pick(ALT[li]);
+        if (kd === 0 && li > 0 && Math.random() < 0.3) chr = " "; // dust can blink out too
+        if (chr === glyph[i]) continue;
+        swaps.set(i, { chr, until: now + HOLD[0] + Math.random() * (HOLD[1] - HOLD[0]) });
+      }
+    }
+
+    let raf = 0, last = 0;
     function frame(now) {
-      const t = now - t0 + PERIOD - FIRST;
-      const phase = (t % PERIOD) / SWEEP;
-      if (phase <= 1) {
-        const bw = Math.max(45, W * 0.045), span = W + H * LEAN + bw * 6;
-        draw(-bw * 3 + phase * span, Math.floor(t / 80));
-        stillDrawn = false;
-      } else if (!stillDrawn) {
-        draw(null, 0); stillDrawn = true;
+      if (now - last >= TICK) {
+        swap(now, last ? Math.min(now - last, 500) : TICK);
+        draw();
+        last = now;
       }
       raf = requestAnimationFrame(frame);
     }
     function start() {
       cancelAnimationFrame(raf);
       layout();
-      draw(null, 0); stillDrawn = true;
-      if (!still.matches) { t0 = performance.now(); raf = requestAnimationFrame(frame); }
+      draw();
+      last = 0;
+      if (!still.matches) raf = requestAnimationFrame(frame);
     }
 
     let pending = 0;
