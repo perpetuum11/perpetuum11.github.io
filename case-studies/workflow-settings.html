@@ -69,8 +69,10 @@
         <section class="step">
           <div class="step-text">
             <h2>Goals</h2>
-            <p><b>Primary goal:</b> reduce complaints about unclear workflow behaviour caused by sending settings.</p>
-            <p><b>Secondary goal:</b> add no friction to creating workflows, keeping the same workflow creation rate.</p>
+            <h3>Primary goal</h3>
+            <p>Reduce complaints about unclear workflow behaviour caused by sending settings.</p>
+            <h3>Secondary goal</h3>
+            <p>Add no friction to creating workflows, keeping the same workflow creation rate.</p>
             <p>We started with the most regulated markets: the EU, the UK and Israel.</p>
           </div>
           <div class="step-media">
@@ -86,10 +88,8 @@
             <h2>Will customers freak out?</h2>
             <p>The obvious fix was there from the start: show the settings and let merchants change them. We could have built it right away. But this topic touched merchants’ legal risk, and a wrong move could cause panic or new mistakes. So we chose to raise our confidence first, one step at a time.</p>
             <p>The riskiest assumption was emotional: customers might panic when they learned they could have been non-compliant for years. Before designing a fix, I tested it.</p>
-            <p><b>Experiment:</b> show the hidden sending settings to 1,820 paying customers with <span class="term" data-n="3">MRR</span> of $1,000 or more, read-only, with no option to edit. We tracked interactions with the new panel, support questions and disabled workflows.<span class="sidenote" role="note" data-n="3">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
-            <p><b>Results:</b> 15% expanded the new settings panel. Only two customers contacted support, and one disabled their workflows.</p>
-            <p><b>Learning:</b> the panic we feared didn’t happen. The 15% looked like strong interest at first, but I later acknowledged that many people may have clicked out of curiosity.</p>
-            <p>We scored our design directions with <span class="term" data-n="4">ICE</span> as a <span class="term" data-n="5">trifecta</span>, and I picked the one the experiment supported: make the settings visible, without editing for now. Control could wait until we had evidence that merchants wanted it and knew where they would look for it.<span class="sidenote" role="note" data-n="4"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span><span class="sidenote" role="note" data-n="5">The product manager, engineering lead and designer who lead a product team together.</span></p>
+            <h3>Experiment</h3>
+            <p>Show the hidden sending settings to 1,820 paying customers with <span class="term" data-n="3">MRR</span> of $1,000 or more, read-only, with no option to edit. We tracked interactions with the new panel, support questions and disabled workflows.<span class="sidenote" role="note" data-n="3">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
           </div>
           <div class="step-media">
             <figure class="shot compare">
@@ -108,6 +108,29 @@
 
         <section class="step">
           <div class="step-text">
+            <h2>Results and learnings</h2>
+            <h3>Results</h3>
+            <p>15% expanded the new settings panel. Only two customers contacted support, and one disabled their workflows.</p>
+            <h3>Learning</h3>
+            <p>The panic we feared didn’t happen. The 15% looked like strong interest at first, but I later acknowledged that many people may have clicked out of curiosity.</p>
+            <p>We scored our design directions with <span class="term" data-n="4">ICE</span> as a <span class="term" data-n="5">trifecta</span>, and I picked the one the experiment supported: make the settings visible, without editing for now. Control could wait until we had evidence that merchants wanted it and knew where they would look for it.<span class="sidenote" role="note" data-n="4"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span><span class="sidenote" role="note" data-n="5">The product manager, engineering lead and designer who lead a product team together.</span></p>
+          </div>
+          <div class="step-media">
+            <div class="stage-number">
+              <ol class="funnel" aria-label="Read-only experiment funnel">
+                <li style="--w: 100%; --n: 15%"><span class="funnel-bar" aria-hidden="true"></span><span class="funnel-text"><span class="funnel-num">1,820</span><span class="funnel-label">paying customers saw the read-only settings</span></span></li>
+                <li style="--w: 15%; --n: 0.11%"><span class="funnel-bar" aria-hidden="true"></span><span class="funnel-text"><span class="funnel-num">≈273</span><span class="funnel-label">expanded the settings panel, 15%</span></span></li>
+                <li class="is-signal" style="--w: 0.11%; --n: 0.05%"><span class="funnel-bar" aria-hidden="true"></span><span class="funnel-text"><span class="funnel-num">2</span><span class="funnel-label">contacted support, 0.1%</span></span></li>
+                <li class="is-signal" style="--w: 0.05%; --n: 0.05%"><span class="funnel-bar" aria-hidden="true"></span><span class="funnel-text"><span class="funnel-num">1</span><span class="funnel-label">disabled their workflows, 0.05%</span></span></li>
+              </ol>
+              
+              
+            </div>
+          </div>
+        </section>
+
+        <section class="step">
+          <div class="step-text">
             <h2>From list to builder to control</h2>
             <p>Two technical limits reshaped the brief:</p>
             <ul>
@@ -116,7 +139,9 @@
             </ul>
             <p>So the problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p>
             </div>
-          <blockquote class="pull-quote"><p>The problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p></blockquote>
+          <div class="step-media">
+            <blockquote class="stage-quote plain"><p>The problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p></blockquote>
+          </div>
         </section>
 
         <section class="step">

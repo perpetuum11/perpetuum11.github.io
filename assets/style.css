@@ -531,6 +531,7 @@ button.term[aria-expanded="true"] {
   letter-spacing: -0.03em;
 }
 .prose .stage-quote p { margin: 0; text-indent: -0.4em; }
+.prose .stage-quote.plain p { text-indent: 0; }
 
 .step-media .statement {
   margin: 0;
@@ -550,6 +551,55 @@ button.term[aria-expanded="true"] {
   font-variant-numeric: tabular-nums;
 }
 .stage-number p { margin: 1rem 0 0; max-width: 22rem; color: var(--quiet); }
+
+/* Experiment funnel: centred bars narrowing step by step */
+.prose .funnel { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
+.prose .funnel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+  column-gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+.funnel-text { display: block; padding: 0.9rem 0 1rem; border-top: 1px dotted var(--ink); }
+.prose .stage-number .funnel-note {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--quiet);
+}
+
+.prose .funnel li:last-child .funnel-text { border-bottom: 1px dotted var(--ink); }
+.funnel-bar {
+  display: block;
+  align-self: stretch;
+  min-height: 4.5rem;
+  /* Each band is a straight bar at its own width (--w); tiny steps keep a visible stem */
+  clip-path: polygon(
+    calc(50% - max(var(--w, 100%), 6px) / 2) 0,
+    calc(50% + max(var(--w, 100%), 6px) / 2) 0,
+    calc(50% + max(var(--w, 100%), 6px) / 2) calc(100% - 3px),
+    calc(50% - max(var(--w, 100%), 6px) / 2) calc(100% - 3px)
+  );
+
+
+
+  background: var(--ink);
+}
+.prose .funnel li.is-signal .funnel-bar { background: var(--accent); }
+.funnel-num {
+  display: block;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.funnel-label { display: block; margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.4; color: var(--quiet); }
 
 @media (min-width: 1200px) {
   .case.split { max-width: none; }
