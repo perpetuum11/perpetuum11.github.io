@@ -621,6 +621,60 @@ button.term[aria-expanded="true"] {
   .split .step-text { font-size: 1.0625rem; }
 }
 
+/* Full-width pull quote inside a step, set between dotted rules */
+.prose .pull-quote {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.5rem 0 1.75rem;
+  border: 0;
+  border-top: 1px dotted var(--ink);
+  border-bottom: 1px dotted var(--ink);
+  font-size: clamp(1.7rem, 3.6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.prose .pull-quote p { margin: 0; }
+@media (min-width: 1200px) {
+  .split .prose .pull-quote {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    margin: 0;
+    padding: 2.75rem 0 3.25rem;
+    line-height: 1.05;
+  }
+  .split .step:has(.pull-quote) + .step:not(:has(h2)) .step-text { padding-top: 3rem; }
+  .split .step:has(.pull-quote) + .step:not(:has(h2)) .step-media { margin-top: 3rem; }
+}
+
+/* Final design: the payoff of the iterations, set on a wash panel */
+.prose .step.is-final {
+  margin: 2rem 0 2.5rem;
+  padding: 1.5rem 1.25rem 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+}
+.prose .step.is-final h3 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+.step.is-final .statement { background: rgba(241, 238, 231, 0.08); }
+.step.is-final .statement .label,
+.step.is-final figcaption { color: #a3a09a; }
+.step.is-final .shot video { border-color: rgba(241, 238, 231, 0.25); }
+.step.is-final :focus-visible { outline-color: var(--paper); }
+.step.is-final li::marker { color: #a3a09a; }
+@media (min-width: 1200px) {
+  .split .prose .step.is-final { padding: 1.5rem 2rem; margin: 1.5rem 0 3rem; }
+  .split .step.is-final .step-text { padding-bottom: 1rem; }
+  .split .step.is-final .step-media { margin-bottom: 1rem; }
+}
+
 /* Before/after comparison slider */
 .compare-frame {
   position: relative;
