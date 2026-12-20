@@ -1138,3 +1138,9 @@ body { line-height: 1.7; }
 .metrics .is-down .metric-num { color: var(--accent); }
 .group-item > p { margin-bottom: 1.25rem; }
 .prose ul.metrics { padding-left: 0; margin-bottom: 1.75rem; }
+
+/* Portrait recordings (phone screens): narrower, and short enough to stay in view */
+.shot.portrait { max-width: min(100%, 20rem); }
+@media (min-width: 1200px) {
+  .split .step-media .shot.portrait { max-width: min(100%, 21rem, calc((100svh - 11rem) * 0.472)); }
+}
