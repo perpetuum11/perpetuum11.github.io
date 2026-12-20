@@ -1278,3 +1278,8 @@ body { line-height: 1.7; }
   .prose .shot.duo { grid-template-columns: 1.6fr 0.4555fr; column-gap: var(--col-gap); align-items: start; }
   .prose .shot.duo > :nth-child(2) { max-width: none; }
 }
+
+/* Page width cap: header, content and footer stay within 1200px, centred.
+   The paper colour still fills the whole window. */
+html { background: var(--paper); }
+body { max-width: 1200px; margin-inline: auto; }
