@@ -1080,3 +1080,28 @@ body { line-height: 1.7; }
   /* With a full-width quote below, neither column may stick: the image would slide over the quote */
   .split .prose .step:has(.pull-quote) .step-media { position: static; }
 }
+
+/* A group: each item has its own heading and text above its screenshot */
+.step-media.group { display: grid; gap: 3rem; }
+.group-item h3 { margin-top: 0; }
+.group-item > p { margin-bottom: 1.5rem; }
+.group-item .shot { margin: 0; }
+@media (min-width: 760px) {
+  .step-media.group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    column-gap: var(--col-gap);
+    row-gap: 0;
+  }
+  /* Line the two screenshots up even when one text runs longer */
+  .group-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+}
+@media (min-width: 1200px) {
+  .split .prose .step:has(.group) .step-text { position: static; padding-bottom: 3rem; }
+  .split .step-media.group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    margin: 0 0 5.5rem;
+  }
+}

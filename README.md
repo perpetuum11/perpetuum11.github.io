@@ -31,7 +31,8 @@ Write a video as `<video src="…mp4" width="…" height="…" muted playsinline
 
 **images/day-one/**
 - 01-banners-before.png
-- 02-checklist-desktop.png
+- 02-checklist-desktop.png (Starter plan users)
+- checklist-dip.png (Surfshark One users)
 - 03-checklist-results.png
 - 04-before-after.png (the final setup step)
 - 05-stakeholder-map.png
