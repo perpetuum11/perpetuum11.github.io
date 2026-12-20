@@ -65,6 +65,7 @@ a:hover { color: var(--accent); }
 .work-item .company,
 .stage-number p,
 .compare-label,
+.prose .overline,
 .site-footer {
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -326,6 +327,8 @@ main { padding: 0 var(--page-pad) 6rem; }
   letter-spacing: -0.01em;
 }
 .prose p { margin: 0 0 1.1rem; }
+.prose .overline { margin: 2.25rem 0 0.4rem; color: var(--quiet); }
+.prose .overline + h3 { margin-top: 0; }
 .prose b, .prose strong { font-weight: 600; }
 .prose ul,
 .prose ol { margin: 0 0 1.25rem; padding-left: 1.2rem; }
@@ -591,6 +594,29 @@ button.term[aria-expanded="true"] {
   .split .step-media .shot.stack video { width: 100%; max-height: none; }
   .split .step-media .shot.narrow img { max-width: min(100%, 26rem); }
 }
+/* Paired recordings: below the text, side by side across the full grid */
+@media (min-width: 1200px) {
+  .split .prose .step:has(.shot.stack) .step-text {
+    position: static;
+    padding-bottom: 1.5rem;
+  }
+  .split .prose .step:has(.shot.stack) .step-media {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    margin: 0 0 3rem;
+  }
+  .split .step-media .shot.stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+  .split .step-media .shot.stack video + video,
+  .split .step-media .shot.stack img + img { margin-top: 0; }
+  .split .step-media .shot.stack figcaption { grid-column: 1 / -1; }
+}
+
 @media (min-width: 1200px) and (max-width: 1439.98px) {
   .split .step-text { font-size: 1.0625rem; }
 }
