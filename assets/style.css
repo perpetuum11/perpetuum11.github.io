@@ -1139,8 +1139,59 @@ body { line-height: 1.7; }
 .group-item > p { margin-bottom: 1.25rem; }
 .prose ul.metrics { padding-left: 0; margin-bottom: 1.75rem; }
 
+/* Full-width design shot under a step's text and media */
+.prose .shot.full { max-width: none; margin: 0 0 3.5rem; }
+@media (min-width: 1200px) {
+  .split .prose .shot.full { grid-column: 1 / -1; grid-row: 2; margin: 0 0 5.5rem; }
+  .split .prose .step:has(.shot.full) .step-text,
+  .split .prose .step:has(.shot.full) .step-media { position: static; }
+}
+
+/* Design challenges: numbered 01, 02, 03 in the page's mono label style */
+.prose ul.challenges { counter-reset: challenge; }
+.prose ul.challenges li::before {
+  counter-increment: challenge;
+  content: counter(challenge, decimal-leading-zero) " /";
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--quiet);
+}
+
+/* Design challenges: three columns, each with its bold lead as a heading */
+.prose ul.challenges {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 3rem;
+  display: grid;
+  gap: 2rem;
+}
+.prose ul.challenges li {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px dotted var(--ink);
+}
+.challenges li > b:first-child {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 760px) {
+  .prose ul.challenges { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--col-gap); }
+}
+@media (min-width: 1200px) {
+  .split .prose .step-text:has(.challenges) { grid-column: 1 / -1; position: static; padding-bottom: 3rem; }
+  .split .step-text:has(.challenges) > :not(.challenges) { max-width: var(--measure); }
+}
+
 /* Portrait recordings (phone screens): narrower, and short enough to stay in view */
 .shot.portrait { max-width: min(100%, 20rem); }
+.step-media .shot.portrait { margin-left: auto; margin-right: auto; }
 @media (min-width: 1200px) {
   .split .step-media .shot.portrait { max-width: min(100%, 21rem, calc((100svh - 11rem) * 0.472)); }
 }
