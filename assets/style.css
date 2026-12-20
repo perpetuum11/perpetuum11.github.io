@@ -139,7 +139,7 @@ main { padding: 0 var(--page-pad) 6rem; }
   color: var(--quiet);
 }
 
-/* 8-column grid on wide screens: text on columns 1–3, the work on 4–8 */
+/* 8-column grid on wide screens: text on columns 1–3, column 4 empty, the work on 5–8 */
 @media (min-width: 1200px) {
   .intro {
     display: grid;
@@ -149,7 +149,7 @@ main { padding: 0 var(--page-pad) 6rem; }
   }
   .intro-text { grid-column: 1 / span 3; }
   .intro h1 { font-size: clamp(2.3rem, 3.3vw, 3.6rem); }
-  .intro-stage { grid-column: 4 / span 5; margin: 0; }
+  .intro-stage { grid-column: 5 / span 4; margin: 0; }
 }
 
 .section-title {
@@ -571,7 +571,7 @@ button.term[aria-expanded="true"] {
   }
   .split .step-text > :first-child { margin-top: 0; }
   .split .step-media {
-    grid-column: 4 / span 5;
+    grid-column: 5 / span 4;
     grid-row: 1;
     align-self: start;
     position: sticky;
