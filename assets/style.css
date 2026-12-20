@@ -1017,9 +1017,9 @@ body { line-height: 1.7; }
 .prose p { margin-bottom: 1.5rem; }
 .prose ul, .prose ol { margin-bottom: 1.75rem; }
 .prose li { margin-bottom: 0.85rem; }
-.prose h2 { margin: 5.5rem 0 1.4rem; }
+.prose h2 { margin: 5.5rem 0 1rem; }
 .prose h2::before { margin-bottom: 1.1rem; }
-.prose h3 { margin: 3rem 0 0.9rem; }
+.prose h3 { margin: 3rem 0 0.4rem; }
 .prose .overline { margin-top: 3rem; margin-bottom: 0.6rem; }
 .statement { margin: 2rem 0 2.25rem; padding: 1.4rem 1.5rem 1.5rem; }
 .case-header { padding: 4rem 0 5rem; }
@@ -1062,6 +1062,7 @@ body { line-height: 1.7; }
 }
 
 /* Result lists on the right: numbers without funnel bars */
+.prose .stage-number .overline { margin: 0 0 1rem; color: var(--quiet); }
 .prose .funnel.deltas li { grid-template-columns: minmax(0, 1fr); }
 .prose .funnel.deltas li.is-signal .funnel-num { color: var(--accent); }
 
