@@ -72,7 +72,7 @@ Geist and Geist Mono, self-hosted from Fontsource under the SIL Open Font Licens
 
 ## Two-column case pages
 
-On wide screens (1080 px and up), a case page with `class="case split"` shows each section as a row: text on the left, and that section's image, video or statement on a dark panel on the right that stays in view while the text scrolls. On phones the panel becomes a dark band under the text.
+On wide screens (1200 px and up), a case page with `class="case split"` lays each section on an 8-column grid: text on columns 1–3, and that section’s image, video or statement on columns 4–8. Whichever side is shorter stays in view while the other scrolls. On phones the image follows the text.
 
 Each row is a `<section class="step">` with a `<div class="step-text">` and an optional `<div class="step-media">`. Put one `<figure class="shot">` (or `shot stack` for two images) inside `step-media`. Add `width` and `height` to every image and video so the panel sizes them before they load.
 
