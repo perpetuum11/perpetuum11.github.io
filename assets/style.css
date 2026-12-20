@@ -130,7 +130,7 @@ main { padding: 0 var(--page-pad) 6rem; }
   width: auto;
   max-width: 100%;
   height: auto;
-  border: 1px solid var(--line-soft);
+  border: 0;
   background: var(--wash);
 }
 .intro-stage figcaption {
@@ -478,7 +478,7 @@ button.term[aria-expanded="true"] {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line-soft);
+  border: 0;
   background: var(--wash);
 }
 .shot.stack img + img,
@@ -729,7 +729,7 @@ button.term[aria-expanded="true"] {
 .compare-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--line-soft);
+  border: 0;
   background: var(--wash);
   touch-action: pan-y;
   cursor: ew-resize;
@@ -1064,3 +1064,9 @@ body { line-height: 1.7; }
 /* Result lists on the right: numbers without funnel bars */
 .prose .funnel.deltas li { grid-template-columns: minmax(0, 1fr); }
 .prose .funnel.deltas li.is-signal .funnel-num { color: var(--accent); }
+
+/* Images and recordings sit straight on the paper, with no backing */
+.shot img,
+.shot video,
+.intro-stage video,
+.compare-frame { background: none; }
