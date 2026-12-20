@@ -1024,6 +1024,7 @@ body { line-height: 1.7; }
 .prose h2::before { margin-bottom: 1.1rem; }
 .prose h3 { margin: 3rem 0 0.4rem; }
 .prose .overline { margin-top: 3rem; margin-bottom: 0.6rem; }
+.prose h2 + .overline { margin-top: -0.6rem; margin-bottom: 1.5rem; }
 .statement { margin: 2rem 0 2.25rem; padding: 1.4rem 1.5rem 1.5rem; }
 .case-header { padding: 4rem 0 5rem; }
 .standfirst { margin-top: 2rem; }
