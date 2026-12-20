@@ -540,6 +540,8 @@ button.term[aria-expanded="true"] {
   background: none;
 }
 .step-media .statement .label { margin-bottom: 0.75rem; }
+.step-media > * + .statement { margin-top: 2.5rem; }
+.statement del { color: var(--quiet); text-decoration-thickness: 1.5px; }
 .step-media .statement p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; letter-spacing: -0.01em; }
 
 .stage-number .big {
@@ -665,6 +667,7 @@ button.term[aria-expanded="true"] {
   .split .step-media .shot.stack video + video,
   .split .step-media .shot.stack img + img { margin-top: 0; }
   .split .step-media .shot.stack figcaption { grid-column: 1 / -1; }
+  .split .prose .step:has(.shot.stack) .pull-quote { grid-row: 3; }
 }
 
 @media (min-width: 1200px) and (max-width: 1439.98px) {

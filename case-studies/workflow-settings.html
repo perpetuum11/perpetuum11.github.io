@@ -56,7 +56,7 @@
           <div class="step-text">
             <h2>What went wrong?</h2>
             <p>A customer told Omnisend support they hadn’t known their automated workflows were emailing <span class="term" data-n="1">non-subscribed contacts</span>, people who had never given marketing consent.<span class="sidenote" role="note" data-n="1">A contact’s <b>subscription status</b> decides which messages they can receive. <b>Subscribers</b> explicitly consented to marketing. <b>Non-subscribers</b> haven’t given consent; they’re usually created at checkout or synced from an ecommerce platform. <b>Unsubscribers</b> revoked consent to any messages.</span> Their region had strict email marketing rules, and it led to legal action. They weren’t alone: many customers had the same problem, and some deleted non-subscribed contacts entirely to stay safe.</p>
-            <p>Together with product engineers, I ran a workshop to find the root cause: sending settings that customers never saw and couldn’t change. They could only guess, from knowledge base articles, who a workflow would email. Worse, the settings stayed when a workflow was duplicated, so a copy built for a new purpose kept the old rules.</p>
+            <p>Together with product engineers, I ran a workshop to find the root cause: sending settings that customers never saw and couldn’t change. They could only guess, from knowledge base articles, who a workflow would email.</p>
           </div>
           <div class="step-media">
             <figure class="shot narrow">
@@ -64,6 +64,7 @@
               <figcaption>The hidden logic affects customers when they duplicate workflows and change their purpose.</figcaption>
             </figure>
           </div>
+          <blockquote class="pull-quote"><p>Worse, the settings stayed when a workflow was duplicated, so a copy built for a new purpose kept the old rules.</p></blockquote>
         </section>
 
         <section class="step">
@@ -79,7 +80,7 @@
           <div class="step-media">
             <div class="statement">
               <span class="label">Problem definition, where we started</span>
-              <p>As an EU, UK or Israel merchant, I need to know which <span class="term" data-n="2">promotional emails</span> are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.<span class="sidenote" role="note" data-n="2"><b>Promotional</b> messages promote products or offers and need explicit consent. <b>Transactional</b> messages belong to a transaction the customer started, such as order confirmations. <b>Non-transactional</b> messages are neither, but may carry other important information.</span></p>
+              <p>As an EU, UK or Israel merchant, I need to know which <span class="term" data-n="2">promotional emails</span> are sent to <span class="term" data-n="4">non-subscribed contacts</span><span class="sidenote" role="note" data-n="4"><b>Non-subscribers</b> haven’t given marketing consent. They’re usually created at checkout or synced from an ecommerce platform.</span>, so I can ensure compliance while maximising revenue.<span class="sidenote" role="note" data-n="2"><b>Promotional</b> messages promote products or offers and need explicit consent. <b>Transactional</b> messages belong to a transaction the customer started, such as order confirmations. <b>Non-transactional</b> messages are neither, but may carry other important information.</span></p>
             </div>
           </div>
         </section>
@@ -114,8 +115,7 @@
             <h3>Results</h3>
             <p>15% expanded the new settings panel. Only two customers contacted support, and one disabled their workflows.</p>
             <h3>Learning</h3>
-            <p>The panic we feared didn’t happen. The 15% looked like strong interest at first, but I later acknowledged that many people may have clicked out of curiosity.</p>
-            <p>We scored our design directions with <span class="term" data-n="4">ICE</span> as a <span class="term" data-n="5">trifecta</span>, and I picked the one the experiment supported: make the settings visible, without editing for now. Control could wait until we had evidence that merchants wanted it and knew where they would look for it.<span class="sidenote" role="note" data-n="4"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span><span class="sidenote" role="note" data-n="5">The product manager, engineering lead and designer who lead a product team together.</span></p>
+            <p>The experiment disproved our main concern about a potential negative reaction from customers. The 15% looked like strong interest at first, but I later acknowledged that many people may have clicked out of curiosity.</p>
           </div>
           <div class="step-media">
             <div class="stage-number">
@@ -129,6 +129,7 @@
               
             </div>
           </div>
+          <blockquote class="pull-quote"><p>The experiment disproved our main concern about a potential negative reaction from customers.</p></blockquote>
         </section>
 
         <section class="step">
@@ -140,10 +141,15 @@
               <li>We couldn’t reliably tell whether a workflow was promotional.</li>
             </ul>
             <p>So the problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p>
+            <p>I chose a direction close to the experiment we had already run, which gave us high confidence it would work.</p>
             </div>
           <div class="step-media">
-            <blockquote class="stage-quote plain"><p>The problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p></blockquote>
+                        <div class="statement">
+              <span class="label">Problem definition V2</span>
+              <p>As <del>an EU, UK or Israel</del> merchant, I need to know which non-transactional emails are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.</p>
+            </div>
           </div>
+          <blockquote class="pull-quote"><p>We started with the easiest solution: make the hidden sending settings visible, without letting merchants edit them.</p></blockquote>
         </section>
 
         <section class="step">
@@ -165,7 +171,7 @@
           <div class="step-text">
             <p class="overline">Second iteration</p>
             <h3>The workflow builder</h3>
-            <p>We explored at least five entry points inside the builder, and this time people found the settings where they expected them. But once they did, many were frustrated they couldn’t change them. That was the evidence we had been waiting for: control was no longer our assumption, but something merchants asked for. So we gave it to them.</p>
+            <p>We explored at least five entry points inside the builder, and this time people found the settings where they expected them. But once they did, many were frustrated they couldn’t change them.</p>
           </div>
           <div class="step-media">
             <figure class="shot stack">
@@ -173,6 +179,22 @@
               <video src="../images/workflow-settings/08-iteration2-entry-point-2.mp4" width="1436" height="1050" muted playsinline preload="metadata" controls data-player poster="../images/workflow-settings/08-iteration2-entry-point-2-poster.jpg" aria-label="Prototype: a second entry point to the sending settings in the workflow builder"></video>
               <figcaption>Two of the entry points explored in the workflow builder.</figcaption>
             </figure>
+          </div>
+          <blockquote class="pull-quote"><p>The need for control was no longer our assumption, but something merchants asked for.</p></blockquote>
+        </section>
+
+        <section class="step">
+          <div class="step-text">
+            <h2>“With great power comes great responsibility”</h2>
+            <p class="overline">Uncle Ben, Spider-Man</p>
+            <p>The new channel settings let merchants build workflows that send email and SMS to all contacts, whatever their subscription status. That’s expected for flows like order confirmations, but risky for promotions. However clear we made the settings, we expected some merchants to make mistakes.</p>
+            <p>So if merchants could freely edit who receives their messages, they also had to see the risks. The settings came with dynamic notices on good sending practice and SMS regulations.</p>
+          </div>
+          <div class="step-media">
+            <div class="statement">
+              <span class="label">Design principle</span>
+              <p>If merchants can freely change who receives a message, we should at least warn them about the risks.</p>
+            </div>
           </div>
         </section>
 
@@ -215,9 +237,6 @@
             <h2>What this taught me</h2>
             <ul>
               <li><b>Knowing the answer isn’t the same as being confident in it.</b> We could have shipped editable settings on day one. Testing first showed merchants wouldn’t panic and told us where they look for settings, so the final design landed in the right place.</li>
-              <li><b>The message type decides who should receive it.</b> A system that hides those rules puts its users at risk without them knowing.</li>
-              <li><b>Hidden defaults are design decisions.</b> Settings nobody could see shaped every workflow, even after duplication.</li>
-              <li><b>Giving control means owning the mistakes.</b> Regular checks became part of the job.</li>
             </ul>
           </div>
         </section>
