@@ -79,12 +79,12 @@
 
         <section class="step">
           <div class="step-text">
-            <p>After weighing the trade-offs, we started with self-reported data. Internal data showed it was about 80% accurate: not perfect, but enough at this stage. It let us move quickly and validate core assumptions without getting blocked by the technical complexity of detecting platforms.</p>
+            <p>We had a choice between accuracy and development effort. Detecting the platform from the store URL would be more accurate, but technically complex. Self-reported data was ready to use, and internal data showed it was about 80% accurate. We chose self-reported data: not perfect, but enough to move quickly and validate our core assumptions.</p>
           </div>
           <div class="step-media">
             <div class="stage-number">
               <span class="big">80%</span>
-              <p>About this share of self-reported platforms were accurate</p>
+              <p>of the platforms customers chose themselves at registration were correct.</p>
             </div>
           </div>
         </section>
@@ -122,7 +122,11 @@
         <section class="step">
           <div class="step-text">
             <h2>A/B test on Shopify</h2>
-            <p>We ran the update as an A/B test for new users connecting a Shopify store. Shopify is the most popular platform on Omnisend, and its traffic meant we’d get meaningful results quickly.</p>
+            <p>We ran the update as an A/B test for new users connecting a Shopify store. We chose Shopify for two reasons:</p>
+            <ul>
+              <li>It was the only platform with a direct, native integration. Other platforms relied on a WordPress plugin or a code snippet, so the flow after the first click differed from platform to platform.</li>
+              <li>It is the most popular platform on Omnisend, and its traffic meant we’d get meaningful results quickly.</li>
+            </ul>
           </div>
           <div class="step-media">
             <figure class="shot stack">
@@ -174,7 +178,7 @@
           <div class="step-text">
             <h2>What I’d do differently</h2>
             <p>We reached this conclusion in a deeper analysis after the experiment had ended. Because the segment was defined after the fact, I treat these numbers as a strong signal rather than final proof.</p>
-            <p>The roughly 20% of wrong self-reported answers mattered more than we expected. Next time, I’d agree on the target audience before launch, and check the platform from the store URL instead of relying on self-reported data alone.</p>
+            <p>Using self-reported data was a deliberate trade-off: less accuracy for much less development effort. The roughly 20% of wrong answers mattered more than we expected. Next time, I’d agree on the target audience before launch, and weigh that trade-off knowing what inaccurate data costs, for example by checking the platform from the store URL.</p>
           </div>
           <div class="step-media">
             <blockquote class="stage-quote plain"><p>The roughly 20% of wrong self-reported answers mattered more than we expected.</p></blockquote>
