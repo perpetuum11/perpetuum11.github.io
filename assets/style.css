@@ -402,7 +402,34 @@ button.term[aria-expanded="true"] {
 @media (min-width: 1080px) {
   .prose .shot.wide { width: calc(100% + var(--gutter) + var(--margin-col)); }
 }
-.shot img { width: 100%; height: auto; border: 1px solid var(--rule); }
+.shot img,
+.shot video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--wash); }
+.shot.stack img + img,
+.shot.stack video + video { margin-top: 1rem; }
+.prose .shot.narrow { max-width: 28rem; }
+
+/* "In short" summary in a case header */
+.in-short {
+  margin: 2rem 0 0;
+  border-top: 2px solid var(--redline);
+}
+.in-short > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.in-short dt {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding-top: 0.15rem;
+}
+.in-short dd { margin: 0; max-width: var(--measure); }
+@media (max-width: 760px) {
+  .in-short > div { grid-template-columns: 1fr; }
+}
 .shot-placeholder { display: none; }
 .shot.is-missing .shot-placeholder {
   display: grid;

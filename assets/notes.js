@@ -1,3 +1,13 @@
+// Looping videos: pause them and show controls for people who prefer reduced motion.
+(() => {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const v of document.querySelectorAll('video[autoplay]')) {
+    v.removeAttribute('autoplay');
+    v.pause();
+    v.controls = true;
+  }
+})();
+
 // Click-to-reveal notes.
 // A term marked <span class="term" data-n="1"> becomes a button. Clicking it opens
 // the matching <span class="sidenote" data-n="1"> as a small popover under the term.

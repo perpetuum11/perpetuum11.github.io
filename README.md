@@ -13,18 +13,19 @@ A hand-built static site: plain HTML and CSS, no build step. It runs on GitHub P
 
 Every figure already points at a file name. Drop an image with that exact name into the folder and it appears; until then the page shows a marked placeholder with the expected path.
 
-Use PNG for screens and GIF for flows that move. About 1600 px wide works well.
+Use PNG for screens. For flows that move, use MP4 video (H.264): screen recordings exported as MOV can be converted with
+`ffmpeg -i in.mov -an -vf "fps=30,format=yuv420p" -c:v libx264 -crf 26 -movflags +faststart out.mp4`.
+Videos play muted on a loop, and pause with controls for visitors who prefer reduced motion. About 1600 px wide works well.
 
 **images/workflow-settings/**
-- 01-cover.png
 - 02-duplicated-workflows.png
 - 03-experiment-group.png
 - 04-control-group.png
-- 05-ice-scores.png
-- 06-iteration1-variation1.gif
-- 07-iteration1-variation2.gif
-- 08-iteration2-entry-points.gif
-- 09-final-design.gif
+- 06-iteration1-variation1.mp4
+- 07-iteration1-variation2.mp4
+- 08-iteration2-entry-point-1.mp4
+- 08-iteration2-entry-point-2.mp4
+- 09-final-design.mp4
 
 **images/day-one/**
 - 01-banners-before.png
