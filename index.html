@@ -5,7 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Povilas Pečkaitis</title>
-  <style>html,body{margin:0;height:100%;background:#f1eee7}</style>
+  <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("fonts/geist-mono-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    html, body { margin: 0; min-height: 100%; background: #f1eee7; color: #232323; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    figure { margin: 0; padding: 4vmin 0; }
+    /* 110 columns x 0.6em = 66em wide; 64 rows x 1.1em = 70.4em tall.
+       The size fits whichever of the window's width or height is tighter. */
+    pre {
+      margin: 0;
+      font: inherit;
+      font-size: min(1.33vw, 1.1svh, 13px);
+      line-height: 1.1;
+      letter-spacing: 0;
+      white-space: pre;
+    }
+    figcaption {
+      margin-top: 2em;
+      font-size: 13px;
+      color: #5b5a56;
+      text-align: center;
+    }
+  </style>
 </head>
-<body></body>
+<body>
+  <figure>
+    <pre role="img" aria-label="Portrait of Povilas Pečkaitis drawn in ASCII characters">                                                ==*****+*+=
+                                           ~==~~~============+~~
+                                        ~=~;~~~~~~~~~~~~=====~~~~=~
+                                      =;;;~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                    +~;;;;~~~;;;;;;;;;;;;;;~~~~~~~~~;~;
+                                  ==~::;;;;;::::::::----:::;;;;;~~~~~~;~
+                                 *=~;;;;;::-,,,,,,,,,,,,,,,--:::;;~~~~;:+
+                                +=~;;;:::-,,................,,,-:;;~~~~;:=
+                                +~;;:::-,,,..................,,,::;;~~~;;;=
+                               *~;;;;::-,.........,,,,...,,,,,,-::;;;;~~;;;~
+                               +~;;;:::-,..........,,,,,,,,,,,,,-::;;;~~;;;=
+                              =~;;;;::-,,.........,,.,,,,.,.,,,.,,-:;;~~~;;;
+                              +~;;:::-,,,..,:;~~~:::-,..........,-;;;;;;;;;;+
+                              =~;;;:::--,,,-;=+****=~;;,..,;;~=**oo+=~~~;;;;*
+                              =~~;::::::;;~;;~=======~;,.,;;=+******+~~~=~;;*
+                           *~+~~~::::;~~~~*oo####o*===~,.,~~=***o%##oo**===;**+
+                           =;:;=~;-:::;~*#%#8888%o*o=+;,,:~~=+oo#%88%#%#o=~;+~=
+                           *;::*=~::::~~**+=+**=~=+=;;:,-:;~~==++=+===+*+=~~;~=
+                           o*:##+=::;::;;~~~~~~~~~;;::--:;~~~~~~~======~~~~~~~*
+                            =:++*=;;;:,,,,:;;;;:-,,,-:::;;;~~~~~;;;~~;;;;;~~~+~
+                            ~;;~o=~;::,,...,,,,,,-,-:;;:::;~~~~~;;:::---::;~~o
+                            ~:;~o+=;;:-,,.....,;~~;;;;:;~;~*=~~====~:,..,:;~~o
+                             ;:+o*=;;::,,..,:~==~~~~*o#o***+o#o======;,,-;;~~*
+                              ;=o**~;;:-,,,:~===~;~~+*+++++++*++=====~;:;;~~~*
+                               =#**=~;;:--:;+***====+++==++++***+++++=~;~~~~=o
+                                 o*+==~;::;+*o*o+=+*++++o++==+*++*****+~~====o
+                                 #*+++***~=*ooo#%8%##oooooooo##%8%#o*oo****+*o
+                                 ***+*******o**o##o*o~=.-;:*+oo#%#oo*ooooo***o
+                                  oo*******ooo*===+******o*******==oooooooo*o
+                                  ooooooo*ooo#**;:::;;~++=~;~==~~~+#o#oooooo#
+                                   ooooooooooooo*~;;-;;~~~~~~~~~==ooo#######
+                                   ##########ooooo+=~~~=+*+==~~=+*oo######%
+                                   *##########ooooo***++***++**#oooo#####%
+                                   =~o########oooooooo****+**ooooooo%###%*
+                                   ~:~~o%#######oo#ooooo****oo#o###o####
+                                   ;:::;~*#########o##oooooooo#######%8
+                                 +~;-,,,;;~*#%%#####################%o*
+                               *##~;:,,.,;;;~=o#%%%#############%%#o+=*
+                              *#o##+:,....,:~~~~+*oooo########ooo**+=~*
+                           o##o#####o+......,-;;~~=++***oooo****++==~~*
+                        +o#############*~.....,,,;~=++=++***+++++=~~~~%o*
+                     *o###################o*~,.....,,:~=+*+++===~~~~~~&amp;#%#%#o
+                  +o##########################oo*=;.....,-::;;;;;;;;~*&amp;#o####%#*
+             +oo###################################%#oooo***+*======o%8oo####%%#####o*
+        *oo#oooo ## ###################################################o##################*o*
+    o#oooooooooo#### ### # ############ ##### ############# ###########o######################### o**
+ o#ooooooooooooooo# ########################## #ooooooooooooooo#######o####  ################### ### ### *
+oooo oooooooooo   oo##ooo####oo####ooo oo#  # ooo oooooo ooooooooooo oo ### ###### ############ ######## ####*
+ooo oooooooooooooooooooo o ooooo oooooooooo oooo  oo ooo oooo  ooooooooo###oo###oooooo# oooo#####ooo ##oo##oo#
+oooooo oooooooo oooo o  oooooo  ooo   oooo ooooooo ooooooo o o oo oo ooo ooo oooo ooooooo ooooooooo ooooo oooo
+ooooooo ooooo o oo  ooo oo oo oooooo oooo o oooooo oooooooooo  ooo  oooo oooo ooo  o o o oooooooooooooooo oo o
+  o oooo o oo oo ooo o ooooo o o o   oo  o oo oooooo oo oooo oooooo oooooooooo o ooo oo  ooo oooooooooo oo oo
+ oooooooooo ooo  ooooo  ooo oo   ooo  o oooooo o  oo ooo ooooo  ooo o oo o oo ooo ooooooo o  oo o o oo o ooooo
+ *     * o   oooo**  ooooooooo ooo o o oo  oo oo oooooooo  ooo o oooo  o  oo o  o ooo o o  o ooooooooo  oooo o
+  * * ** *****  *  * *     o ***   ooo oo  ooo  ***   oo   o o *o o  ** *  ** *oooo   *** ** **** **o o   ooo
+ *      ** **    *  *** **    *****   ** * * **    **  * **    * *********  *  * o  *     * ** **   * *   ** *
+ **    * * **     * * * * ***  ** * ** ***  * * **  **       **  *** * *  *** ****     *     *  *** **    * **
+ *     * *** ** *    *****    * ** ***  * *       * ****    ** ** **    ****   **   **  ****   **  **   *    *
+**** ** **   * *  ** *       * *  **       *** **** **    *   ** **  * *   *         * *** *   *  *** * *   *
+  +  +   ++   * ** *  *  *  *    **     *** **  * * * *  **         **** ** **        * **  *   * *     ** * *
+ ++ +             +  +    ++  *  *  *  *     + +             *        **   * *                   +  +  +     *
+         +  +              +       *            +      +                   +*    +  +       +  + +
+     =    =       ++         +    +           ++   ++       +        +  ++      + +        +  ++        +
+      =  =          =             ++                                                  =</pre>
+    <figcaption>Povilas Pečkaitis</figcaption>
+  </figure>
+</body>
 </html>

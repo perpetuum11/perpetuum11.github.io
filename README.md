@@ -4,7 +4,7 @@ A hand-built static site: plain HTML and CSS, no build step. It runs on GitHub P
 
 ## Where the site lives
 
-The portfolio is unlisted. The pages live in a randomly named folder at the top of this repository, so the address is https://perpetuum11.github.io/<that folder>/. The home page at the root is deliberately empty, robots.txt asks search engines not to crawl anything, and every page has a noindex tag.
+The portfolio is unlisted. The pages live in a randomly named folder at the top of this repository, so the address is https://perpetuum11.github.io/<that folder>/. The home page at the root shows only an ASCII portrait and my name, with no links into the portfolio. robots.txt asks search engines not to crawl anything, and every page has a noindex tag.
 
 This keeps the site out of search results and away from people who only know the domain. It does not hide anything from someone browsing this public repository on GitHub.
 
