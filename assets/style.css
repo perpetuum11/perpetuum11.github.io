@@ -1195,3 +1195,15 @@ body { line-height: 1.7; }
 @media (min-width: 1200px) {
   .split .step-media .shot.portrait { max-width: min(100%, 21rem, calc((100svh - 11rem) * 0.472)); }
 }
+
+/* Desktop and mobile versions of one screen, side by side at the same height.
+   Column widths follow each image's shape: 2560×1600 (1.6) and 880×1932 (0.455). */
+.prose .shot.duo { display: grid; gap: 1.25rem; }
+.prose .shot.duo figcaption,
+.prose .shot.duo .shot-placeholder { grid-column: 1 / -1; }
+.prose .shot.duo > :nth-child(2) { max-width: 14rem; }
+.prose .shot.duo img + img { margin-top: 0; }
+@media (min-width: 760px) {
+  .prose .shot.duo { grid-template-columns: 1.6fr 0.4555fr; column-gap: var(--col-gap); align-items: start; }
+  .prose .shot.duo > :nth-child(2) { max-width: none; }
+}

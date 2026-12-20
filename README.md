@@ -34,7 +34,8 @@ Write a video as `<video src="…mp4" width="…" height="…" muted playsinline
 - 02-checklist-desktop.png (Starter plan users)
 - checklist-dip.png (Surfshark One users)
 - 03-checklist-mobile.mp4 (mobile carousel recording)
-- 04-before-after.png (the final setup step)
+- 04-before-after.png (the final setup step, desktop)
+- setup-guide-mobile.png (the final setup step, mobile)
 - 05-stakeholder-map.png
 - 06-workshop-board.png
 
