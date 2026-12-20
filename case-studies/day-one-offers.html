@@ -22,7 +22,7 @@
   </header>
 
   <main id="content">
-    <article class="case">
+    <article class="case split">
       <a class="back" href="../#work">All case studies</a>
 
       <header class="case-header">
@@ -38,116 +38,210 @@
           <li><strong>3.2×</strong><span>Dedicated IP conversion, from 1.14% to 3.66%</span></li>
           <li><strong>+28.95%</strong><span>billing per user</span></li>
         </ul>
+        <dl class="in-short">
+          <div><dt>Problem</dt><dd>Day-one offers were banners, and people filter banners out as ads.</dd></div>
+          <div><dt>What I did</dt><dd>Moved offers into the tasks new customers were already doing: first the onboarding checklist, then a Dedicated IP choice inside setup.</dd></div>
+          <div><dt>The setback</dt><dd>On mobile, the offers sat at the end of a carousel few people reached, so we reverted mobile to banners.</dd></div>
+        </dl>
       </header>
 
       <div class="prose">
-        <h2>Context</h2>
-        <p>I joined Surfshark’s newly formed Upsell squad, set up to grow revenue from plan upgrades and add-ons. We had one dedicated web app developer, so we focused on the web app, where we could ship and test fastest.</p>
-        <p>Our data showed that most add-on purchases happen on the first day after purchase. So day one was where we put our effort.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Context</h2>
+            <p>I joined Surfshark’s newly formed Upsell squad, set up to grow revenue from plan upgrades and add-ons. We had one dedicated web app developer, so we focused on the web app, where we could ship and test fastest.</p>
+            <p>Our data showed that most add-on purchases happen on the first day after purchase. So day one was where we put our effort.</p>
+          </div>
+          <div class="step-media">
+            <blockquote class="stage-quote plain"><p>Most add-on purchases happen on a customer’s first day.</p></blockquote>
+          </div>
+        </section>
 
-        <h2>The problem: banner blindness</h2>
-        <p><span class="term" data-n="1">Banner blindness</span> is people’s tendency to ignore page elements they perceive as ads, whether they are ads or not. It happens because people focus on what helps them finish their task.<span class="sidenote" role="note" data-n="1">Documented in usability research since the late 1990s. <a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/">Nielsen Norman Group’s eye-tracking research</a> shows it is still common.</span></p>
-        <p>Our day-one offers were banners, the exact format this research describes. Making them bigger or louder wouldn’t change what they looked like.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>The problem: banner blindness</h2>
+            <p><span class="term" data-n="1">Banner blindness</span> is people’s tendency to ignore page elements they perceive as ads, whether they are ads or not. It happens because people focus on what helps them finish their task.<span class="sidenote" role="note" data-n="1">Documented in usability research since the late 1990s. <a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/">Nielsen Norman Group’s eye-tracking research</a> shows it is still common.</span></p>
+            <p>Our day-one offers were banners, the exact format this research describes. Making them bigger or louder wouldn’t change what they looked like.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/day-one/01-banners-before.png" alt="The day-one offer banners customers saw before the change" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/01-banners-before.png</div>
+              <figcaption>Before: day-one offers shown as banners.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <figure class="shot wide">
-          <img src="../images/day-one/01-banners-before.png" alt="The day-one offer banners customers saw before the change" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/01-banners-before.png</div>
-          <figcaption>Before: day-one offers shown as banners.</figcaption>
-        </figure>
-        <p>So instead of more visibility, I looked for ways to make offers stop looking like ads, by placing them inside what people were already doing.</p>
+        <section class="step">
+          <div class="step-text">
+            <p>So instead of more visibility, I looked for ways to make offers stop looking like ads, by placing them inside what people were already doing.</p>
+          </div>
+          <div class="step-media">
+            <div class="statement">
+              <span class="label">Hypothesis</span>
+              <p>If add-on offers blend into the page design instead of looking like banners, people won’t filter them out as ads, and more of them will notice the offer.</p>
+            </div>
+          </div>
+        </section>
 
-        <div class="statement">
-          <span class="label">Hypothesis</span>
-          <p>If add-on offers blend into the page design instead of looking like banners, people won’t filter them out as ads, and more of them will notice the offer.</p>
-        </div>
+        <section class="step">
+          <div class="step-text">
+            <h2>Round one: offers as tasks in the onboarding checklist</h2>
+            <p>New customers already worked through an onboarding checklist of setup tasks. Instead of showing two banners on that page, I turned each offer into a task in the list. We A/B tested it against the existing version with two banners.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/day-one/02-checklist-desktop-mobile.png" alt="The onboarding checklist on desktop and on mobile" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/02-checklist-desktop-mobile.png</div>
+              <figcaption>Desktop shows every task at once. Mobile shows one card at a time, with the offers as the last two slides.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h2>Round one: offers as tasks in the onboarding checklist</h2>
-        <p>New customers already worked through an onboarding checklist of setup tasks. Instead of showing two banners on that page, I turned each offer into a task in the list. We A/B tested it against the existing version with two banners.</p>
-        <ul>
-          <li><b><span class="term" data-n="2">Starter</span> plan users</b> got a task to upgrade to Surfshark One. Plan upgrade billing rose 42.8%.<span class="sidenote" role="note" data-n="2"><b>Starter</b> is Surfshark’s VPN-only plan. <b>Surfshark One</b> adds more privacy and security tools.</span></li>
-          <li><b>Surfshark One users</b> got tasks offering Dedicated IP and Alternative Number. <span class="term" data-n="3">BPU</span> rose 15% on desktop and fell 22% on mobile.<span class="sidenote" role="note" data-n="3"><b>Billing per user:</b> total billing in a test group divided by the number of users in it.</span></li>
-        </ul>
+        <section class="step">
+          <div class="step-text">
+            <h3><span class="term" data-n="2">Starter</span> plan users</h3>
+            <p>Got a task to upgrade to Surfshark One. Plan upgrade billing rose 42.8%.<span class="sidenote" role="note" data-n="2"><b>Starter</b> is Surfshark’s VPN-only plan. <b>Surfshark One</b> adds more privacy and security tools.</span></p>
+            <h3>Surfshark One users</h3>
+            <p>Got tasks offering Dedicated IP and Alternative Number. <span class="term" data-n="3">BPU</span> rose 15% on desktop and fell 22% on mobile.<span class="sidenote" role="note" data-n="3"><b>Billing per user:</b> total billing in a test group divided by the number of users in it.</span></p>
+          </div>
+          <div class="step-media">
+            <div class="stage-number">
+              <ul class="funnel deltas" aria-label="Round one results against the two-banner control">
+                <li><span class="funnel-text"><span class="funnel-num">+42.8%</span><span class="funnel-label">plan upgrade billing, Starter plan users</span></span></li>
+                <li><span class="funnel-text"><span class="funnel-num">+15%</span><span class="funnel-label">billing per user on desktop, Surfshark One users</span></span></li>
+                <li class="is-signal"><span class="funnel-text"><span class="funnel-num">−22%</span><span class="funnel-label">billing per user on mobile, Surfshark One users</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-        <figure class="shot wide">
-          <img src="../images/day-one/02-checklist-desktop-mobile.png" alt="The onboarding checklist on desktop and on mobile" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/02-checklist-desktop-mobile.png</div>
-          <figcaption>Desktop shows every task at once. Mobile shows one card at a time, with the offers as the last two slides.</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <h3>Why mobile lost</h3>
+            <p>The cause was placement, not the offer. On mobile, the checklist is a carousel of cards. One plan users already had up to 5 setup tasks, and the two offers were added as the last two slides.</p>
+            <p>Interaction data showed people simply didn’t swipe that far. On desktop, the whole checklist was visible at once, offers included. So on mobile the test replaced two visible banners with offers few people reached, which is why BPU fell instead of staying flat.</p>
+            <p>We kept the checklist offers on desktop and reverted mobile to the two banners. Following the data mattered more than defending the idea.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/day-one/03-checklist-results.png" alt="Desktop and mobile results against the two-banner control" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/03-checklist-results.png</div>
+              <figcaption>Against the two-banner control: +15% BPU on desktop, −22% on mobile, and how few people swiped to the offer slides.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h3>Why mobile lost</h3>
-        <p>The cause was placement, not the offer. On mobile, the checklist is a carousel of cards. One plan users already had up to 5 setup tasks, and the two offers were added as the last two slides.</p>
-        <p>Interaction data showed people simply didn’t swipe that far. On desktop, the whole checklist was visible at once, offers included. So on mobile the test replaced two visible banners with offers few people reached, which is why BPU fell instead of staying flat.</p>
-        <p>We kept the checklist offers on desktop and reverted mobile to the two banners. Following the data mattered more than defending the idea.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Round two: Dedicated IP as a setup decision</h2>
+            <p>For Dedicated IP, we chose the setup flow. Everyone who buys a plan on the web lands in this flow right after finishing the purchase. They are still on the web at that point, so they can pay with web payments, which we prefer over Google Pay and Apple Pay.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/day-one/04-before-after.png" alt="The old ways to buy Dedicated IP next to the new setup step" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/04-before-after.png</div>
+              <figcaption>Before: Dedicated IP was sold from the onboarding checklist and the paywall. After: a choice inside setup.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <figure class="shot wide">
-          <img src="../images/day-one/03-checklist-results.png" alt="Desktop and mobile results against the two-banner control" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/03-checklist-results.png</div>
-          <figcaption>Against the two-banner control: +15% BPU on desktop, −22% on mobile, and how few people swiped to the offer slides.</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <h3>The insight</h3>
+            <p><span class="term" data-n="4">Dedicated IP</span> is only valuable if you know that Surfshark uses a shared IP by default, and what that trade-off means.<span class="sidenote" role="note" data-n="4">With a <b>shared IP</b>, many VPN users appear online under the same address. A <b>dedicated IP</b> belongs to one customer only.</span> Without that, “Dedicated IP” is just a paid extra with a technical name.</p>
+            <p>So I framed the offer as a setup step: a real choice between Shared IP and Dedicated IP, with a short, honest explanation of each.</p>
+            <p>I chose this option from several variations we explored in a discovery workshop with the squad. Of all of them, it was the least likely to trigger banner blindness. It also introduced the product in context and added the least friction to the flow.</p>
+          </div>
+          <div class="step-media">
+            <blockquote class="stage-quote plain"><p>Without context, “Dedicated IP” is just a paid extra with a technical name.</p></blockquote>
+          </div>
+        </section>
 
-        <h2>Round two: Dedicated IP as a setup decision</h2>
-        <p>For Dedicated IP, we chose the setup flow. Everyone who buys a plan on the web lands in this flow right after finishing the purchase. They are still on the web at that point, so they can pay with web payments, which we prefer over Google Pay and Apple Pay.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Three teams, two worries</h2>
+            <p>The VPN, Legal and Pricing teams were involved. Two worries shaped the design.</p>
+            <h3>The VPN team</h3>
+            <p>Worried that putting the options side by side would make Shared IP, the option most customers use, look unsafe.</p>
+            <h3>Legal and I</h3>
+            <p>Shared a second worry: no one should feel tricked into buying Dedicated IP.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/day-one/05-stakeholder-map.png" alt="Each team, its worry and the design answer" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/05-stakeholder-map.png</div>
+              <figcaption>Each team’s worry, and the design answer to it.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h3>The insight</h3>
-        <p><span class="term" data-n="4">Dedicated IP</span> is only valuable if you know that Surfshark uses a shared IP by default, and what that trade-off means.<span class="sidenote" role="note" data-n="4">With a <b>shared IP</b>, many VPN users appear online under the same address. A <b>dedicated IP</b> belongs to one customer only.</span> Without that, “Dedicated IP” is just a paid extra with a technical name.</p>
-        <p>So I framed the offer as a setup step: a real choice between Shared IP and Dedicated IP, with a short, honest explanation of each.</p>
-        <p>I chose this option from several variations we explored in a discovery workshop with the squad. Of all of them, it was the least likely to trigger banner blindness. It also introduced the product in context and added the least friction to the flow.</p>
+        <section class="step">
+          <div class="step-text">
+            <p>Instead of trading these off in review comments, I ran a workshop with the teams. We turned each worry into a design requirement and explored visual cues that answered it. After aligning with Legal and the VPN team, we rewrote the copy so that Shared IP, the free default, still read as a safe choice.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/day-one/06-workshop-board.png" alt="The workshop board" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/06-workshop-board.png</div>
+              <figcaption>The workshop board where the teams agreed on visual cues.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <figure class="shot wide">
-          <img src="../images/day-one/04-before-after.png" alt="The old ways to buy Dedicated IP next to the new setup step" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/04-before-after.png</div>
-          <figcaption>Before: Dedicated IP was sold from the onboarding checklist and the paywall. After: a choice inside setup.</figcaption>
-        </figure>
+        <section class="step is-final">
+          <div class="step-text">
+            <h3>Final design</h3>
+            <ul>
+              <li>During setup, people choose between Shared IP and Dedicated IP.</li>
+              <li>Shared IP is the free default, and its copy presents it as a safe choice.</li>
+              <li>Dedicated IP sits beside it as a paid option, explained by how it differs from what people already have.</li>
+              <li>Visual cues from the workshop keep the free option from looking like the risky one.</li>
+            </ul>
+          </div>
+          <div class="step-media">
+            <figure class="shot stack">
+              <img src="../images/day-one/07-final-screen-annotated.png" alt="The final setup step with numbered callouts" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/07-final-screen-annotated.png</div>
+              <img src="../images/day-one/08-copy-versions.png" alt="Versions of the Shared IP description" loading="lazy" onerror="this.remove()">
+              <figcaption>The final setup step with its safe default, explanation copy, price and way to continue for free; and how the Shared IP description moved toward “safe”.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h3>Three teams, two worries</h3>
-        <p>The VPN, Legal and Pricing teams were involved. Two worries shaped the design:</p>
-        <ul>
-          <li><b>The VPN team</b> worried that putting the options side by side would make Shared IP, the option most customers use, look unsafe.</li>
-          <li><b>Legal and I</b> shared a second worry: no one should feel tricked into buying Dedicated IP.</li>
-        </ul>
-        <p>Instead of trading these off in review comments, I ran a workshop with the teams. We turned each worry into a design requirement and explored visual cues that answered it. After aligning with Legal and the VPN team, we rewrote the copy so that Shared IP, the free default, still read as a safe choice.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Results</h2>
+            <p>We ran an A/B test and compared billing per user in each group 7 days after signup. In the control group, people could buy Dedicated IP only from the onboarding checklist or the paywall. The variation got the new Dedicated IP step during setup. App download rate and VPN setup rate were the <span class="term" data-n="5">counter metrics</span>.<span class="sidenote" role="note" data-n="5">Metrics watched to catch harm the main metric could hide, here whether the extra step stopped people getting started.</span></p>
+            <ul>
+              <li>Dedicated IP conversion rose from 1.14% to 3.66%, 3.2× the control.</li>
+              <li>Total BPU rose 28.95%.</li>
+              <li>App download and VPN setup rates dipped slightly, and neither change was statistically significant.</li>
+            </ul>
+          </div>
+          <div class="step-media">
+            <div class="stage-number">
+              <ul class="funnel deltas" aria-label="Round two results against the control">
+                <li><span class="funnel-text"><span class="funnel-num">1.14% → 3.66%</span><span class="funnel-label">Dedicated IP conversion, 3.2× the control</span></span></li>
+                <li><span class="funnel-text"><span class="funnel-num">+28.95%</span><span class="funnel-label">billing per user, 7 days after signup</span></span></li>
+                <li><span class="funnel-text"><span class="funnel-num">No significant change</span><span class="funnel-label">in app downloads and VPN setup, the counter metrics</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-        <figure class="shot wide">
-          <img src="../images/day-one/05-stakeholder-map.png" alt="Each team, its worry and the design answer" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/05-stakeholder-map.png</div>
-          <figcaption>Each team’s worry, and the design answer to it.</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="../images/day-one/06-workshop-board.png" alt="The workshop board" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/06-workshop-board.png</div>
-          <figcaption>The workshop board where the teams agreed on visual cues.</figcaption>
-        </figure>
-
-        <h3>The design</h3>
-        <p>During setup, people choose between Shared IP and Dedicated IP. Shared IP is the free default, and its copy presents it as a safe choice. Dedicated IP sits beside it as a paid option, explained by how it differs from what people already have. Visual cues from the workshop keep the free option from looking like the risky one.</p>
-
-        <figure class="shot wide">
-          <img src="../images/day-one/07-final-screen-annotated.png" alt="The final setup step with numbered callouts" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/07-final-screen-annotated.png</div>
-          <figcaption>The safe default, the explanation copy, the price, and the way to continue for free.</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="../images/day-one/08-copy-versions.png" alt="Versions of the Shared IP description" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/08-copy-versions.png</div>
-          <figcaption>How the Shared IP description moved toward “safe”.</figcaption>
-        </figure>
-
-        <h3>Results</h3>
-        <p>We ran an A/B test and compared billing per user in each group 7 days after signup. In the control group, people could buy Dedicated IP only from the onboarding checklist or the paywall. The variation got the new Dedicated IP step during setup. App download rate and VPN setup rate were the <span class="term" data-n="5">counter metrics</span>.<span class="sidenote" role="note" data-n="5">Metrics watched to catch harm the main metric could hide, here whether the extra step stopped people getting started.</span></p>
-        <ul>
-          <li>Dedicated IP conversion rose from 1.14% to 3.66%, 3.2× the control.</li>
-          <li>Total BPU rose 28.95%.</li>
-          <li>App download and VPN setup rates dipped slightly, and neither change was statistically significant.</li>
-        </ul>
-
-        <h2>What I’d take to any shared surface</h2>
-        <ul>
-          <li><b>Relevance beats volume.</b> People notice what helps with the step they’re on, not what shouts loudest.</li>
-          <li><b>The surface sets the ceiling.</b> An offer can’t do better than the place it sits in. On a phone, the end of a carousel is close to invisible.</li>
-          <li><b>Follow the result, not the idea.</b> Reverting mobile to banners went against my own principle, and it was the right call.</li>
-          <li><b>Design the “no” as carefully as the “yes”.</b> The free default had to stay safe, or the revenue win would cost trust.</li>
-          <li><b>Turn each team’s fear into a requirement.</b> We agreed faster once the VPN team’s worry became a constraint everyone was solving, not an objection to argue about.</li>
-        </ul>
+        <section class="step">
+          <div class="step-text">
+            <h2>What I’d take to any shared surface</h2>
+            <ul>
+              <li><b>Relevance beats volume.</b> People notice what helps with the step they’re on, not what shouts loudest.</li>
+              <li><b>The surface sets the ceiling.</b> An offer can’t do better than the place it sits in. On a phone, the end of a carousel is close to invisible.</li>
+              <li><b>Follow the result, not the idea.</b> Reverting mobile to banners went against my own principle, and it was the right call.</li>
+              <li><b>Design the “no” as carefully as the “yes”.</b> The free default had to stay safe, or the revenue win would cost trust.</li>
+              <li><b>Turn each team’s fear into a requirement.</b> We agreed faster once the VPN team’s worry became a constraint everyone was solving, not an objection to argue about.</li>
+            </ul>
+          </div>
+        </section>
       </div>
 
       <nav class="next-case" aria-label="Next case study">

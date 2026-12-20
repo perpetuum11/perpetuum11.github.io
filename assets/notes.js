@@ -56,6 +56,7 @@
   };
 
   for (const fig of scope) {
+    if (fig.classList.contains('is-missing')) continue;
     const frame = fig.querySelector('.compare-frame');
     if (frame) {
       // The slider's two screenshots open as a pair: experiment first
@@ -79,6 +80,8 @@
         el.before(b);
         b.append(el);
         b.addEventListener('click', () => open(i));
+        // An image that isn't uploaded yet drops out of the lightbox
+        el.addEventListener('error', () => { items[i].missing = true; b.remove(); });
       } else {
         const name = el.getAttribute('aria-label') || 'recording';
         items.push({ type: 'video', src: el.currentSrc || el.src, poster: el.poster, alt: name, caption: captionOf(el) });
@@ -109,6 +112,13 @@
   let at = 0;
   let opener = null;
 
+  const live = () => items.map((_, k) => k).filter((k) => !items[k].missing);
+  function step(dir) {
+    const L = live();
+    if (!L.length) return;
+    const pos = L.indexOf(at);
+    show(L[(pos + dir + L.length) % L.length]);
+  }
   function show(i) {
     at = (i + items.length) % items.length;
     const it = items[at];
@@ -132,13 +142,14 @@
     media.append(el);
     caption.textContent = it.caption;
     caption.hidden = !it.caption;
-    count.textContent = `${at + 1} / ${items.length}`;
+    const L = live();
+    count.textContent = `${L.indexOf(at) + 1} / ${L.length}`;
   }
   function open(i) {
     opener = document.activeElement;
     for (const v of document.querySelectorAll('video')) if (!v.paused) v.pause();
     show(i);
-    nav.hidden = items.length < 2;
+    nav.hidden = live().length < 2;
     dlg.showModal();
     document.documentElement.classList.add('lb-open');
   }
@@ -150,14 +161,14 @@
     if (opener && opener.focus) opener.focus();
   });
   dlg.querySelector('.lb-close').addEventListener('click', close);
-  dlg.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
-  dlg.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+  dlg.querySelector('.lb-prev').addEventListener('click', () => step(-1));
+  dlg.querySelector('.lb-next').addEventListener('click', () => step(1));
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg || e.target.classList.contains('lb-figure') || e.target.classList.contains('lb-media')) close();
   });
   dlg.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   });
 })();
 

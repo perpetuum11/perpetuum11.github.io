@@ -1060,3 +1060,7 @@ body { line-height: 1.7; }
   /* A step with a full-width quote below its text: the text must not stick over the quote */
   .split .prose .step:has(.pull-quote) .step-text { position: static; padding-bottom: 3rem; }
 }
+
+/* Result lists on the right: numbers without funnel bars */
+.prose .funnel.deltas li { grid-template-columns: minmax(0, 1fr); }
+.prose .funnel.deltas li.is-signal .funnel-num { color: var(--accent); }
