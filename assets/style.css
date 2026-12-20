@@ -1089,12 +1089,12 @@ body { line-height: 1.7; }
 @media (min-width: 760px) {
   .step-media.group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto auto auto;
     column-gap: var(--col-gap);
     row-gap: 0;
   }
   /* Line the two screenshots up even when one text runs longer */
-  .group-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .group-item { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 }
 @media (min-width: 1200px) {
   .split .prose .step:has(.group) .step-text { position: static; padding-bottom: 3rem; }
@@ -1105,3 +1105,36 @@ body { line-height: 1.7; }
     margin: 0 0 5.5rem;
   }
 }
+
+/* Metric changes inside a group: the number carries the result */
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.75rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  align-self: end;
+}
+.prose .metrics li { margin: 0; }
+.metric-num {
+  display: block;
+  font-size: clamp(2.6rem, 4.2vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.metric-label {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.metrics .is-down .metric-num { color: var(--accent); }
+.group-item > p { margin-bottom: 1.25rem; }
+.prose ul.metrics { padding-left: 0; margin-bottom: 1.75rem; }
