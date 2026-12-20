@@ -15,7 +15,7 @@ Every figure already points at a file name. Drop an image with that exact name i
 
 Use PNG for screens. For flows that move, use MP4 video (H.264): screen recordings exported as MOV can be converted with
 `ffmpeg -i in.mov -an -vf "fps=30,format=yuv420p" -c:v libx264 -crf 26 -movflags +faststart out.mp4`.
-Only one video plays at a time: the one most in view. Videos in the same figure take turns, and each has a play/pause button. Visitors who prefer reduced motion start them themselves. About 1600 px wide works well.
+Videos never play by themselves: each has a play/pause button, and starting one pauses the others. Every image and video also has an open-larger button that shows it in a lightbox; arrow keys step through them. About 1600 px wide works well.
 Write a video as `<video src="…mp4" width="…" height="…" muted playsinline preload="metadata" controls data-player poster="…-poster.jpg" aria-label="…">`, and make its still first frame with
 `ffmpeg -i name.mp4 -frames:v 1 -q:v 4 name-poster.jpg`.
 

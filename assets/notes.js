@@ -1,24 +1,11 @@
-// Recordings: only one plays at a time, the one most in view. Paired recordings take
-// turns. Every recording has a play/pause button; people who prefer reduced motion start
-// them themselves. Without JavaScript the videos keep their native controls.
+// Recordings never play by themselves. Each has a play/pause button; starting one
+// pauses any other. Without JavaScript the videos keep their native controls.
 (() => {
   const vids = [...document.querySelectorAll('video[data-player]')];
-  if (!vids.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const groups = new Map();
-  let active = null;
-
-  const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
-  const pauseAllExcept = (keep) => { for (const v of vids) if (v !== keep && !v.paused) v.pause(); };
-
   for (const v of vids) {
-    const fig = v.closest('figure') || v.parentElement;
-    if (!groups.has(fig)) groups.set(fig, { videos: [], current: 0, seen: 0, userPaused: false, manual: false });
-    const g = groups.get(fig);
-    g.videos.push(v);
-
     v.removeAttribute('controls');
-    v.loop = false;
+    v.removeAttribute('autoplay');
+    v.loop = true;
     v.muted = true;
 
     const wrap = document.createElement('div');
@@ -36,59 +23,142 @@
 
     v.addEventListener('play', () => { wrap.classList.add('is-playing'); label(); });
     v.addEventListener('pause', () => { wrap.classList.remove('is-playing'); label(); });
-    v.addEventListener('ended', () => {
-      if (reduce || active !== g) return;
-      g.current = (g.videos.indexOf(v) + 1) % g.videos.length;
-      const next = g.videos[g.current];
-      if (next !== v) v.currentTime = 0;
-      next.currentTime = 0;
-      play(next);
-    });
-
     btn.addEventListener('click', () => {
       if (v.paused) {
-        g.current = g.videos.indexOf(v);
-        g.userPaused = false;
-        g.manual = true;
-        active = g;
-        pauseAllExcept(v);
-        play(v);
+        for (const o of vids) if (o !== v && !o.paused) o.pause();
+        const p = v.play(); if (p) p.catch(() => {});
       } else {
-        g.userPaused = true;
-        g.manual = false;
         v.pause();
       }
     });
   }
+})();
 
-  if (reduce) return;
+// Lightbox: every image and recording can open larger. Arrow keys step through
+// them in page order; Escape or a click outside closes it.
+(() => {
+  const scope = [...document.querySelectorAll('.prose .shot, .intro-stage')];
+  const items = [];
 
-  // How much of a group is on screen, relative to the most that could be
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const g = groups.get(e.target);
-      const most = Math.min(e.boundingClientRect.height, e.rootBounds ? e.rootBounds.height : window.innerHeight);
-      g.seen = e.isIntersecting && most > 0 ? e.intersectionRect.height / most : 0;
-      if (!e.isIntersecting) { g.userPaused = false; g.manual = false; }
+  const captionOf = (el) => {
+    const fig = el.closest('figure');
+    const cap = fig && fig.querySelector('figcaption');
+    return cap ? cap.textContent.trim() : '';
+  };
+  const zoomButton = (host, i, label) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'zoom-btn';
+    b.setAttribute('aria-label', `Open larger: ${label}`);
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());
+    b.addEventListener('click', (e) => { e.stopPropagation(); open(i); });
+    host.append(b);
+  };
+
+  for (const fig of scope) {
+    const frame = fig.querySelector('.compare-frame');
+    if (frame) {
+      // The slider's two screenshots open as a pair: experiment first
+      const top = frame.querySelector('.compare-top');
+      const base = [...frame.querySelectorAll('img')].find((im) => im !== top);
+      const first = items.length;
+      for (const [im, name] of [[top, 'Experiment'], [base, 'Control']]) {
+        if (im) items.push({ type: 'img', src: im.currentSrc || im.src, alt: im.alt, caption: `${name}: ${im.alt.replace(/^[^:]+:\s*/, '')}` });
+      }
+      zoomButton(frame, first, 'experiment and control screenshots');
+      continue;
     }
-    choose();
-  }, { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1] });
-  for (const fig of groups.keys()) io.observe(fig);
-
-  function choose() {
-    let best = null;
-    for (const g of groups.values()) {
-      if (g.userPaused || g.seen < 0.5) continue;
-      if (!best || g.seen > best.seen) best = g;
+    for (const el of fig.querySelectorAll('img, video')) {
+      const i = items.length;
+      if (el.tagName === 'IMG') {
+        items.push({ type: 'img', src: el.currentSrc || el.src, alt: el.alt, caption: captionOf(el) });
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'zoom-img';
+        b.setAttribute('aria-label', `Open larger: ${el.alt}`);
+        el.before(b);
+        b.append(el);
+        b.addEventListener('click', () => open(i));
+      } else {
+        const name = el.getAttribute('aria-label') || 'recording';
+        items.push({ type: 'video', src: el.currentSrc || el.src, poster: el.poster, alt: name, caption: captionOf(el) });
+        zoomButton(el.closest('.player') || el.parentElement, i, name);
+      }
     }
-    // A recording someone started by hand keeps playing while it's still on screen
-    if (active && active.manual && active.seen > 0.15) best = active;
-    if (best === active && best && !best.videos[best.current].paused) return;
-    active = best;
-    const keep = best ? best.videos[best.current] : null;
-    pauseAllExcept(keep);
-    if (keep && keep.paused) play(keep);
   }
+  if (!items.length) return;
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.setAttribute('aria-label', 'Image viewer');
+  dlg.innerHTML = `
+    <div class="lb-bar">
+      <span class="lb-count"></span>
+      <button type="button" class="lb-close">Close</button>
+    </div>
+    <figure class="lb-figure"><div class="lb-media"></div><figcaption class="lb-caption"></figcaption></figure>
+    <div class="lb-nav">
+      <button type="button" class="lb-prev">Previous</button>
+      <button type="button" class="lb-next">Next</button>
+    </div>`;
+  document.body.append(dlg);
+  const media = dlg.querySelector('.lb-media');
+  const caption = dlg.querySelector('.lb-caption');
+  const count = dlg.querySelector('.lb-count');
+  const nav = dlg.querySelector('.lb-nav');
+  let at = 0;
+  let opener = null;
+
+  function show(i) {
+    at = (i + items.length) % items.length;
+    const it = items[at];
+    media.textContent = '';
+    let el;
+    if (it.type === 'img') {
+      el = document.createElement('img');
+      el.src = it.src;
+      el.alt = it.alt;
+    } else {
+      el = document.createElement('video');
+      el.src = it.src;
+      if (it.poster) el.poster = it.poster;
+      el.controls = true;
+      el.muted = true;
+      el.loop = true;
+      el.playsInline = true;
+      el.preload = 'metadata';
+      el.setAttribute('aria-label', it.alt);
+    }
+    media.append(el);
+    caption.textContent = it.caption;
+    caption.hidden = !it.caption;
+    count.textContent = `${at + 1} / ${items.length}`;
+  }
+  function open(i) {
+    opener = document.activeElement;
+    for (const v of document.querySelectorAll('video')) if (!v.paused) v.pause();
+    show(i);
+    nav.hidden = items.length < 2;
+    dlg.showModal();
+    document.documentElement.classList.add('lb-open');
+  }
+  function close() { dlg.close(); }
+
+  dlg.addEventListener('close', () => {
+    media.textContent = '';
+    document.documentElement.classList.remove('lb-open');
+    if (opener && opener.focus) opener.focus();
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', close);
+  dlg.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+  dlg.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target.classList.contains('lb-figure') || e.target.classList.contains('lb-media')) close();
+  });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+  });
 })();
 
 // Before/after comparison: drag anywhere on the image, or use the arrow keys on the range input.
