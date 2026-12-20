@@ -96,7 +96,16 @@
   for (const frame of document.querySelectorAll('.compare-frame')) {
     const range = frame.querySelector('.compare-range');
     if (!range) continue;
-    const set = () => frame.style.setProperty('--pos', `${range.value}%`);
+    const leftLabel = frame.querySelector('.compare-left');
+    const rightLabel = frame.querySelector('.compare-right');
+    const set = () => {
+      frame.style.setProperty('--pos', `${range.value}%`);
+      // A label fades out once the line reaches it
+      const x = (range.value / 100) * frame.clientWidth;
+      if (leftLabel) leftLabel.classList.toggle('is-covered', x < leftLabel.offsetLeft + leftLabel.offsetWidth);
+      if (rightLabel) rightLabel.classList.toggle('is-covered', x > rightLabel.offsetLeft);
+    };
+    window.addEventListener('resize', set);
     const fromPointer = (e) => {
       const r = frame.getBoundingClientRect();
       const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));

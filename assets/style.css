@@ -684,6 +684,8 @@ button.term[aria-expanded="true"] {
   border-radius: 2px;
   pointer-events: none;
 }
+.compare-label { transition: opacity 0.2s ease; }
+.compare-label.is-covered { opacity: 0; }
 .compare-left { left: 0.6rem; }
 .compare-right { right: 0.6rem; }
 .compare-range {
