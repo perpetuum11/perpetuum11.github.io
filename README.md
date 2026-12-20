@@ -31,13 +31,11 @@ Write a video as `<video src="…mp4" width="…" height="…" muted playsinline
 
 **images/day-one/**
 - 01-banners-before.png
-- 02-checklist-desktop-mobile.png
+- 02-checklist-desktop.png
 - 03-checklist-results.png
-- 04-before-after.png
+- 04-before-after.png (the final setup step)
 - 05-stakeholder-map.png
 - 06-workshop-board.png
-- 07-final-screen-annotated.png
-- 08-copy-versions.png
 
 **images/store-connection/**
 - 01-registration-data.png
