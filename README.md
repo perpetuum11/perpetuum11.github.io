@@ -68,4 +68,12 @@ Terms with a dotted magenta underline open a short note when clicked (or tapped)
 
 ## Fonts
 
-Schibsted Grotesk and Newsreader, self-hosted from Fontsource under the SIL Open Font License.
+Geist and Geist Mono, self-hosted from Fontsource under the SIL Open Font License.
+
+## Two-column case pages
+
+On wide screens (1080 px and up), a case page with `class="case split"` shows each section as a row: text on the left, and that section's image, video or statement on a dark panel on the right that stays in view while the text scrolls. On phones the panel becomes a dark band under the text.
+
+Each row is a `<section class="step">` with a `<div class="step-text">` and an optional `<div class="step-media">`. Put one `<figure class="shot">` (or `shot stack` for two images) inside `step-media`. Add `width` and `height` to every image and video so the panel sizes them before they load.
+
+The before/after slider is `<figure class="shot compare">`; see the "Will customers freak out?" section in `case-studies/workflow-settings.html`.

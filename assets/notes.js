@@ -8,6 +8,34 @@
   }
 })();
 
+// Before/after comparison: drag anywhere on the image, or use the arrow keys on the range input.
+(() => {
+  for (const frame of document.querySelectorAll('.compare-frame')) {
+    const range = frame.querySelector('.compare-range');
+    if (!range) continue;
+    const set = () => frame.style.setProperty('--pos', `${range.value}%`);
+    const fromPointer = (e) => {
+      const r = frame.getBoundingClientRect();
+      const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+      range.value = Math.round(pct);
+      set();
+    };
+    let dragging = false;
+    frame.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      frame.setPointerCapture(e.pointerId);
+      // On touch, wait for a sideways move so a vertical scroll doesn't jump the line
+      if (e.pointerType !== 'touch') fromPointer(e);
+    });
+    frame.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+    const stop = () => { dragging = false; };
+    frame.addEventListener('pointerup', stop);
+    frame.addEventListener('pointercancel', stop);
+    range.addEventListener('input', set);
+    set();
+  }
+})();
+
 // Click-to-reveal notes.
 // A term marked <span class="term" data-n="1"> becomes a button. Clicking it opens
 // the matching <span class="sidenote" data-n="1"> as a small popover under the term.
@@ -60,7 +88,8 @@
   function place() {
     if (!open) return;
     const { btn, note } = open;
-    const box = prose.getBoundingClientRect();
+    // Position against the note's containing block (the prose column, or a sticky stage panel)
+    const box = (note.offsetParent || prose).getBoundingClientRect();
     const rects = btn.getClientRects();
     const r = rects[rects.length - 1] || btn.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;

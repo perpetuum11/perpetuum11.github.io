@@ -22,7 +22,7 @@
   </header>
 
   <main id="content">
-    <article class="case">
+    <article class="case split">
       <a class="back" href="../#work">All case studies</a>
 
       <header class="case-header">
@@ -42,83 +42,138 @@
       </header>
 
       <div class="prose">
-        <h2>How to make your customer scared?</h2>
-        <p>Picture this: you run a small online shop in the EU. One day, the national data protection agency accuses you of GDPR violations and threatens a fine.</p>
-        <p>“I’ve been following the regulations by the book from the start… What went wrong?”</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>How to make your customer scared?</h2>
+            <p>Picture this: you run a small online shop in the EU. One day, the national data protection agency accuses you of GDPR violations and threatens a fine.</p>
+          </div>
+          <div class="step-media">
+            <blockquote class="stage-quote"><p>“I’ve been following the regulations by the book from the start… What went wrong?”</p></blockquote>
+          </div>
+        </section>
 
-        <h2>What went wrong?</h2>
-        <p>A customer told Omnisend support they hadn’t known their automated workflows were emailing <span class="term" data-n="1">non-subscribed contacts</span>, people who had never given marketing consent.<span class="sidenote" role="note" data-n="1">A contact’s <b>subscription status</b> decides which messages they can receive. <b>Subscribers</b> explicitly consented to marketing. <b>Non-subscribers</b> haven’t given consent; they’re usually created at checkout or synced from an ecommerce platform. <b>Unsubscribers</b> revoked consent to any messages.</span> Their region had strict email marketing rules, and it led to legal action. They weren’t alone: many customers had the same problem, and some deleted non-subscribed contacts entirely to stay safe.</p>
-        <p>Together with product engineers, I ran a workshop to find the root cause: sending settings that customers never saw and couldn’t change. They could only guess, from knowledge base articles, who a workflow would email. Worse, the settings stayed when a workflow was duplicated, so a copy built for a new purpose kept the old rules.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>What went wrong?</h2>
+            <p>A customer told Omnisend support they hadn’t known their automated workflows were emailing <span class="term" data-n="1">non-subscribed contacts</span>, people who had never given marketing consent.<span class="sidenote" role="note" data-n="1">A contact’s <b>subscription status</b> decides which messages they can receive. <b>Subscribers</b> explicitly consented to marketing. <b>Non-subscribers</b> haven’t given consent; they’re usually created at checkout or synced from an ecommerce platform. <b>Unsubscribers</b> revoked consent to any messages.</span> Their region had strict email marketing rules, and it led to legal action. They weren’t alone: many customers had the same problem, and some deleted non-subscribed contacts entirely to stay safe.</p>
+            <p>Together with product engineers, I ran a workshop to find the root cause: sending settings that customers never saw and couldn’t change. They could only guess, from knowledge base articles, who a workflow would email. Worse, the settings stayed when a workflow was duplicated, so a copy built for a new purpose kept the old rules.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot narrow">
+              <img src="../images/workflow-settings/02-duplicated-workflows.png" width="853" height="1257" alt="Diagram of a workflow being duplicated: the copy keeps the original’s hidden sending settings" loading="lazy">
+              <figcaption>The hidden logic affects customers when they duplicate workflows and change their purpose.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <figure class="shot narrow">
-          <img src="../images/workflow-settings/02-duplicated-workflows.png" alt="Diagram of a workflow being duplicated: the copy keeps the original’s hidden sending settings" loading="lazy">
-          <figcaption>The hidden logic affects customers when they duplicate workflows and change their purpose.</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <h2>Goals</h2>
+            <p><b>Primary goal:</b> reduce complaints about unclear workflow behaviour caused by sending settings.</p>
+            <p><b>Secondary goal:</b> add no friction to creating workflows, keeping the same workflow creation rate.</p>
+            <p>We started with the most regulated markets: the EU, the UK and Israel.</p>
+          </div>
+          <div class="step-media">
+            <div class="statement">
+              <span class="label">Problem definition, where we started</span>
+              <p>As an EU, UK or Israel merchant, I need to know which <span class="term" data-n="2">promotional emails</span> are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.<span class="sidenote" role="note" data-n="2"><b>Promotional</b> messages promote products or offers and need explicit consent. <b>Transactional</b> messages belong to a transaction the customer started, such as order confirmations. <b>Non-transactional</b> messages are neither, but may carry other important information.</span></p>
+            </div>
+          </div>
+        </section>
 
-        <h2>Goals</h2>
-        <p><b>Primary goal:</b> reduce complaints about unclear workflow behaviour caused by sending settings.</p>
-        <p><b>Secondary goal:</b> add no friction to creating workflows, keeping the same workflow creation rate.</p>
-        <p>We started with the most regulated markets: the EU, the UK and Israel.</p>
-        <div class="statement">
-          <span class="label">Problem definition, where we started</span>
-          <p>As an EU, UK or Israel merchant, I need to know which <span class="term" data-n="2">promotional emails</span> are sent to non-subscribed contacts, so I can ensure compliance while maximising revenue.<span class="sidenote" role="note" data-n="2"><b>Promotional</b> messages promote products or offers and need explicit consent. <b>Transactional</b> messages belong to a transaction the customer started, such as order confirmations. <b>Non-transactional</b> messages are neither, but may carry other important information.</span></p>
-        </div>
+        <section class="step">
+          <div class="step-text">
+            <h2>Will customers freak out?</h2>
+            <p>The obvious fix was there from the start: show the settings and let merchants change them. We could have built it right away. But this topic touched merchants’ legal risk, and a wrong move could cause panic or new mistakes. So we chose to raise our confidence first, one step at a time.</p>
+            <p>The riskiest assumption was emotional: customers might panic when they learned they could have been non-compliant for years. Before designing a fix, I tested it.</p>
+            <p><b>Experiment:</b> show the hidden sending settings to 1,820 paying customers with <span class="term" data-n="3">MRR</span> of $1,000 or more, read-only, with no option to edit. We tracked interactions with the new panel, support questions and disabled workflows.<span class="sidenote" role="note" data-n="3">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
+            <p><b>Results:</b> 15% expanded the new settings panel. Only two customers contacted support, and one disabled their workflows.</p>
+            <p><b>Learning:</b> the panic we feared didn’t happen. The 15% looked like strong interest at first, but I later acknowledged that many people may have clicked out of curiosity.</p>
+            <p>We scored our design directions with <span class="term" data-n="4">ICE</span> as a <span class="term" data-n="5">trifecta</span>, and I picked the one the experiment supported: make the settings visible, without editing for now. Control could wait until we had evidence that merchants wanted it and knew where they would look for it.<span class="sidenote" role="note" data-n="4"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span><span class="sidenote" role="note" data-n="5">The product manager, engineering lead and designer who lead a product team together.</span></p>
+          </div>
+          <div class="step-media">
+            <figure class="shot compare">
+              <div class="compare-frame" style="--pos: 50%">
+                <img src="../images/workflow-settings/04-control-group.png" width="1440" height="1053" alt="Control: the workflow view customers outside the experiment saw, without the sending settings panel" loading="lazy">
+                <img class="compare-top" src="../images/workflow-settings/03-experiment-group.png" width="1440" height="1053" alt="Experiment: the same workflow view with the new read-only sending settings panel" loading="lazy">
+                <span class="compare-label compare-left" aria-hidden="true">Experiment</span>
+                <span class="compare-label compare-right" aria-hidden="true">Control</span>
+                <span class="compare-handle" aria-hidden="true"></span>
+                <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the experiment and control versions: move left to show more of the control, right to show more of the experiment">
+              </div>
+              <figcaption>Drag the line to compare the read-only settings shown to the experiment group with the view everyone else saw.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h2>Will customers freak out?</h2>
-        <p>The obvious fix was there from the start: show the settings and let merchants change them. We could have built it right away. But this topic touched merchants’ legal risk, and a wrong move could cause panic or new mistakes. So we chose to raise our confidence first, one step at a time.</p>
-        <p>The riskiest assumption was emotional: customers might panic when they learned they could have been non-compliant for years. Before designing a fix, I tested it.</p>
-        <p><b>Experiment:</b> show the hidden sending settings to 1,820 paying customers with <span class="term" data-n="3">MRR</span> of $1,000 or more, read-only, with no option to edit. We tracked interactions with the new panel, support questions and disabled workflows.<span class="sidenote" role="note" data-n="3">Monthly recurring revenue. Omnisend calls customers above <b>$1,000 MRR</b> “1K merchants”.</span></p>
+        <section class="step">
+          <div class="step-text">
+            <h2>From list to builder to control</h2>
+            <p>Two technical limits reshaped the brief. We couldn’t tell whether merchants or their contacts were in the EU, UK or Israel, and we couldn’t reliably tell whether a workflow was promotional. So the problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p>
+            <p><b>First iteration: the automation list.</b> At least 20% of customers visit it every week, so we showed the sending settings there, testing two sets of familiar terms: message types and subscription statuses. In usability tests, both failed. Instead of checking the list, every participant opened the workflow builder.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot stack">
+              <video src="../images/workflow-settings/06-iteration1-variation1.mp4" width="1436" height="994" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: sending settings in the automation list, described with message types"></video>
+              <video src="../images/workflow-settings/07-iteration1-variation2.mp4" width="1436" height="994" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: sending settings in the automation list, described with subscription statuses"></video>
+              <figcaption>First iteration in the automation list: message-type terms (top) and subscription-status terms (bottom).</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <figure class="shot wide stack">
-          <img src="../images/workflow-settings/03-experiment-group.png" alt="Workflow view with the new read-only sending settings panel" loading="lazy">
-          <img src="../images/workflow-settings/04-control-group.png" alt="The same workflow view without the sending settings panel" loading="lazy">
-          <figcaption>The read-only settings shown to the experiment group (top), and the view everyone else saw (bottom).</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <p><b>Second iteration: the workflow builder.</b> We explored at least five entry points inside the builder, and this time people found the settings where they expected them. But once they did, many were frustrated they couldn’t change them. That was the evidence we had been waiting for: control was no longer our assumption, but something merchants asked for. So we gave it to them.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot stack">
+              <video src="../images/workflow-settings/08-iteration2-entry-point-1.mp4" width="1436" height="1050" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: sending settings opened from the workflow trigger"></video>
+              <video src="../images/workflow-settings/08-iteration2-entry-point-2.mp4" width="1436" height="1050" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: a second entry point to the sending settings in the workflow builder"></video>
+              <figcaption>Two of the entry points explored in the workflow builder.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <p><b>Results:</b> 15% expanded the new settings panel. Only two customers contacted support, and one disabled their workflows.</p>
-        <p><b>Learning:</b> the panic we feared didn’t happen. The 15% looked like strong interest at first, but I later acknowledged that many people may have clicked out of curiosity.</p>
-        <p>We scored our design directions with <span class="term" data-n="4">ICE</span> as a <span class="term" data-n="5">trifecta</span>, and I picked the one the experiment supported: make the settings visible, without editing for now. Control could wait until we had evidence that merchants wanted it and knew where they would look for it.<span class="sidenote" role="note" data-n="4"><b>Impact, confidence, ease:</b> each idea gets a score for all three, and the totals set the order.</span><span class="sidenote" role="note" data-n="5">The product manager, engineering lead and designer who lead a product team together.</span></p>
+        <section class="step">
+          <div class="step-text">
+            <p><b>Final design:</b> editable channel settings in the workflow builder, using the copy that performed best in testing, with dynamic notices on good sending practice and SMS regulations.</p>
+            <div class="statement">
+              <span class="label">Problem definition, where we ended</span>
+              <p>As a merchant who cares about contacts’ consent, I need to identify and manage which contacts (subscribers, non-subscribers or unsubscribers) receive automated messages, so I can comply with regulations, prevent unwanted messages and improve contact engagement.</p>
+            </div>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <video src="../images/workflow-settings/09-final-design.mp4" width="800" height="584" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the final, editable workflow channel settings"></video>
+              <figcaption>The final, editable workflow channel settings in the workflow builder.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h2>From list to builder to control</h2>
-        <p>Two technical limits reshaped the brief. We couldn’t tell whether merchants or their contacts were in the EU, UK or Israel, and we couldn’t reliably tell whether a workflow was promotional. So the problem stopped being about regions and promotions, and became about any merchant knowing who receives each automated message.</p>
-        <p><b>First iteration: the automation list.</b> At least 20% of customers visit it every week, so we showed the sending settings there, testing two sets of familiar terms: message types and subscription statuses. In usability tests, both failed. Instead of checking the list, every participant opened the workflow builder.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Post-launch check</h2>
+            <p>Control meant merchants could now send email and SMS to all contacts, which is right for order confirmations but risky for promotions. After launch, I reviewed 100 workflows set to send to everyone: at least 5% had the wrong settings. The team accepted that level and set up regular checks.</p>
+          </div>
+          <div class="step-media">
+            <div class="stage-number">
+              <span class="big">5%</span>
+              <p>At least this share of 100 reviewed workflows had the wrong settings</p>
+            </div>
+          </div>
+        </section>
 
-        <figure class="shot wide stack">
-          <video src="../images/workflow-settings/06-iteration1-variation1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: sending settings in the automation list, described with message types"></video>
-          <video src="../images/workflow-settings/07-iteration1-variation2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: sending settings in the automation list, described with subscription statuses"></video>
-          <figcaption>First iteration in the automation list: message-type terms (top) and subscription-status terms (bottom).</figcaption>
-        </figure>
-
-        <p><b>Second iteration: the workflow builder.</b> We explored at least five entry points inside the builder, and this time people found the settings where they expected them. But once they did, many were frustrated they couldn’t change them. That was the evidence we had been waiting for: control was no longer our assumption, but something merchants asked for. So we gave it to them.</p>
-
-        <figure class="shot wide stack">
-          <video src="../images/workflow-settings/08-iteration2-entry-point-1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: sending settings opened from the workflow trigger"></video>
-          <video src="../images/workflow-settings/08-iteration2-entry-point-2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: a second entry point to the sending settings in the workflow builder"></video>
-          <figcaption>Two of the entry points explored in the workflow builder.</figcaption>
-        </figure>
-
-        <p><b>Final design:</b> editable channel settings in the workflow builder, using the copy that performed best in testing, with dynamic notices on good sending practice and SMS regulations.</p>
-
-        <figure class="shot wide">
-          <video src="../images/workflow-settings/09-final-design.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the final, editable workflow channel settings"></video>
-          <figcaption>The final, editable workflow channel settings in the workflow builder.</figcaption>
-        </figure>
-
-        <div class="statement">
-          <span class="label">Problem definition, where we ended</span>
-          <p>As a merchant who cares about contacts’ consent, I need to identify and manage which contacts (subscribers, non-subscribers or unsubscribers) receive automated messages, so I can comply with regulations, prevent unwanted messages and improve contact engagement.</p>
-        </div>
-
-        <h2>Post-launch check</h2>
-        <p>Control meant merchants could now send email and SMS to all contacts, which is right for order confirmations but risky for promotions. After launch, I reviewed 100 workflows set to send to everyone: at least 5% had the wrong settings. The team accepted that level and set up regular checks.</p>
-
-        <h2>What this taught me</h2>
-        <ul>
-          <li><b>Knowing the answer isn’t the same as being confident in it.</b> We could have shipped editable settings on day one. Testing first showed merchants wouldn’t panic and told us where they look for settings, so the final design landed in the right place.</li>
-          <li><b>The message type decides who should receive it.</b> A system that hides those rules puts its users at risk without them knowing.</li>
-          <li><b>Hidden defaults are design decisions.</b> Settings nobody could see shaped every workflow, even after duplication.</li>
-          <li><b>Giving control means owning the mistakes.</b> Regular checks became part of the job.</li>
-        </ul>
+        <section class="step">
+          <div class="step-text">
+            <h2>What this taught me</h2>
+            <ul>
+              <li><b>Knowing the answer isn’t the same as being confident in it.</b> We could have shipped editable settings on day one. Testing first showed merchants wouldn’t panic and told us where they look for settings, so the final design landed in the right place.</li>
+              <li><b>The message type decides who should receive it.</b> A system that hides those rules puts its users at risk without them knowing.</li>
+              <li><b>Hidden defaults are design decisions.</b> Settings nobody could see shaped every workflow, even after duplication.</li>
+              <li><b>Giving control means owning the mistakes.</b> Regular checks became part of the job.</li>
+            </ul>
+          </div>
+        </section>
       </div>
 
       <nav class="next-case" aria-label="Next case study">
