@@ -64,10 +64,12 @@
       const top = frame.querySelector('.compare-top');
       const base = [...frame.querySelectorAll('img')].find((im) => im !== top);
       const first = items.length;
-      for (const [im, name] of [[top, 'Experiment'], [base, 'Control']]) {
+      const leftName = (frame.querySelector('.compare-left')?.textContent || 'Before').trim();
+      const rightName = (frame.querySelector('.compare-right')?.textContent || 'After').trim();
+      for (const [im, name] of [[top, leftName], [base, rightName]]) {
         if (im) items.push({ type: 'img', src: im.currentSrc || im.src, alt: im.alt, caption: `${name}: ${im.alt.replace(/^[^:]+:\s*/, '')}` });
       }
-      zoomButton(frame, first, 'experiment and control screenshots');
+      zoomButton(frame, first, `${leftName.toLowerCase()} and ${rightName.toLowerCase()} screenshots`);
       continue;
     }
     for (const el of fig.querySelectorAll('img, video')) {

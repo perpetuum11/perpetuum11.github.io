@@ -740,7 +740,7 @@ button.term[aria-expanded="true"] {
   -webkit-user-select: none;
 }
 @media (min-width: 1200px) {
-  .split .compare-frame { max-width: min(100%, calc((100svh - 9rem) * 1.3675)); }
+  .split .compare-frame { max-width: min(100%, calc((100svh - 9rem) * var(--ar, 1.3675))); }
 }
 .step-media .compare-frame img,
 .compare-frame img {

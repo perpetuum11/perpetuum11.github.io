@@ -36,7 +36,7 @@ Write a video as `<video src="…mp4" width="…" height="…" muted playsinline
 - 03-checklist-mobile.mp4 (mobile carousel recording)
 - 04-before-after.png (the final setup step, desktop)
 - setup-guide-mobile.png (the final setup step, mobile)
-- 05-stakeholder-map.png
+- 05-dip-version-1.png (first version of the setup step, for the before/after slider)
 - 06-workshop-board.png
 
 **images/store-connection/**
