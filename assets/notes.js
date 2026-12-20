@@ -1,10 +1,93 @@
-// Looping videos: pause them and show controls for people who prefer reduced motion.
+// Recordings: only one plays at a time, the one most in view. Paired recordings take
+// turns. Every recording has a play/pause button; people who prefer reduced motion start
+// them themselves. Without JavaScript the videos keep their native controls.
 (() => {
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (const v of document.querySelectorAll('video[autoplay]')) {
-    v.removeAttribute('autoplay');
-    v.pause();
-    v.controls = true;
+  const vids = [...document.querySelectorAll('video[data-player]')];
+  if (!vids.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups = new Map();
+  let active = null;
+
+  const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
+  const pauseAllExcept = (keep) => { for (const v of vids) if (v !== keep && !v.paused) v.pause(); };
+
+  for (const v of vids) {
+    const fig = v.closest('figure') || v.parentElement;
+    if (!groups.has(fig)) groups.set(fig, { videos: [], current: 0, seen: 0, userPaused: false, manual: false });
+    const g = groups.get(fig);
+    g.videos.push(v);
+
+    v.removeAttribute('controls');
+    v.loop = false;
+    v.muted = true;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'player';
+    v.before(wrap);
+    wrap.append(v);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'player-btn';
+    const name = v.getAttribute('aria-label') || 'recording';
+    const label = () => btn.setAttribute('aria-label', `${v.paused ? 'Play' : 'Pause'}: ${name}`);
+    label();
+    wrap.append(btn);
+
+    v.addEventListener('play', () => { wrap.classList.add('is-playing'); label(); });
+    v.addEventListener('pause', () => { wrap.classList.remove('is-playing'); label(); });
+    v.addEventListener('ended', () => {
+      if (reduce || active !== g) return;
+      g.current = (g.videos.indexOf(v) + 1) % g.videos.length;
+      const next = g.videos[g.current];
+      if (next !== v) v.currentTime = 0;
+      next.currentTime = 0;
+      play(next);
+    });
+
+    btn.addEventListener('click', () => {
+      if (v.paused) {
+        g.current = g.videos.indexOf(v);
+        g.userPaused = false;
+        g.manual = true;
+        active = g;
+        pauseAllExcept(v);
+        play(v);
+      } else {
+        g.userPaused = true;
+        g.manual = false;
+        v.pause();
+      }
+    });
+  }
+
+  if (reduce) return;
+
+  // How much of a group is on screen, relative to the most that could be
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const g = groups.get(e.target);
+      const most = Math.min(e.boundingClientRect.height, e.rootBounds ? e.rootBounds.height : window.innerHeight);
+      g.seen = e.isIntersecting && most > 0 ? e.intersectionRect.height / most : 0;
+      if (!e.isIntersecting) { g.userPaused = false; g.manual = false; }
+    }
+    choose();
+  }, { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1] });
+  for (const fig of groups.keys()) io.observe(fig);
+
+  function choose() {
+    let best = null;
+    for (const g of groups.values()) {
+      if (g.userPaused || g.seen < 0.5) continue;
+      if (!best || g.seen > best.seen) best = g;
+    }
+    // A recording someone started by hand keeps playing while it's still on screen
+    if (active && active.manual && active.seen > 0.15) best = active;
+    if (best === active && best && !best.videos[best.current].paused) return;
+    active = best;
+    const keep = best ? best.videos[best.current] : null;
+    pauseAllExcept(keep);
+    if (keep && keep.paused) play(keep);
   }
 })();
 

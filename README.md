@@ -15,7 +15,9 @@ Every figure already points at a file name. Drop an image with that exact name i
 
 Use PNG for screens. For flows that move, use MP4 video (H.264): screen recordings exported as MOV can be converted with
 `ffmpeg -i in.mov -an -vf "fps=30,format=yuv420p" -c:v libx264 -crf 26 -movflags +faststart out.mp4`.
-Videos play muted on a loop, and pause with controls for visitors who prefer reduced motion. About 1600 px wide works well.
+Only one video plays at a time: the one most in view. Videos in the same figure take turns, and each has a play/pause button. Visitors who prefer reduced motion start them themselves. About 1600 px wide works well.
+Write a video as `<video src="…mp4" width="…" height="…" muted playsinline preload="metadata" controls data-player poster="…-poster.jpg" aria-label="…">`, and make its still first frame with
+`ffmpeg -i name.mp4 -frames:v 1 -q:v 4 name-poster.jpg`.
 
 **images/workflow-settings/**
 - 02-duplicated-workflows.png
