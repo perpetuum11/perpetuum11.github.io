@@ -43,8 +43,8 @@ Write a video as `<video src="…mp4" width="…" height="…" muted playsinline
 - 01-registration-data.png
 - 02-flow-comparison.png
 - 03-shopify-entry-point.png
-- 04-control-flow.gif
-- 05-experiment-flow.gif
+- 04-control-flow.mp4
+- 05-experiment-flow.mp4
 
 ## Term notes
 

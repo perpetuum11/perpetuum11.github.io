@@ -1070,3 +1070,4 @@ body { line-height: 1.7; }
 .shot video,
 .intro-stage video,
 .compare-frame { background: none; }
+.shot.stack .shot-placeholder { grid-column: 1 / -1; }

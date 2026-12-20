@@ -21,6 +21,7 @@
     label();
     wrap.append(btn);
 
+    v.addEventListener('error', () => wrap.remove());
     v.addEventListener('play', () => { wrap.classList.add('is-playing'); label(); });
     v.addEventListener('pause', () => { wrap.classList.remove('is-playing'); label(); });
     btn.addEventListener('click', () => {
@@ -86,6 +87,7 @@
         const name = el.getAttribute('aria-label') || 'recording';
         items.push({ type: 'video', src: el.currentSrc || el.src, poster: el.poster, alt: name, caption: captionOf(el) });
         zoomButton(el.closest('.player') || el.parentElement, i, name);
+        el.addEventListener('error', () => { items[i].missing = true; });
       }
     }
   }

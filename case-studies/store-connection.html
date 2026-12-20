@@ -22,7 +22,7 @@
   </header>
 
   <main id="content">
-    <article class="case">
+    <article class="case split">
       <a class="back" href="../#work">All case studies</a>
 
       <header class="case-header">
@@ -37,71 +37,160 @@
           <li><strong>+15.6%</strong><span>clicks on the store connection entry point by customers actually on Shopify</span></li>
           <li><strong>+7.2%</strong><span>Shopify store connection rate</span></li>
         </ul>
+        <dl class="in-short">
+          <div><dt>Problem</dt><dd>The store connection rate had been stagnating and started to fall, yet nothing works in Omnisend without a connected store.</dd></div>
+          <div><dt>What I did</dt><dd>Personalised and shortened the flow using the platform customers had already told us at registration, then A/B tested it on Shopify.</dd></div>
+          <div><dt>The twist</dt><dd>The first read showed a drop. The real result appeared only after removing people who weren’t actually on Shopify.</dd></div>
+        </dl>
       </header>
 
       <div class="prose">
-        <h2>Project in short</h2>
-        <p><b>Customer pain points.</b> Connecting an ecommerce store is one of the most important onboarding actions customers take before they get value from Omnisend. Without it, they can’t use important features like Automations or import their existing contacts.</p>
-        <p><b>Business problem.</b> The <span class="term" data-n="1">store connection rate</span> had been stagnating and had even started to fall.<span class="sidenote" role="note" data-n="1">The share of new customers who connected their store.</span></p>
-        <p><b>Solution.</b> Streamline and personalise the store connection flow based on the customer’s store platform.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Why store connection matters</h2>
+            <h3>Customer pain points</h3>
+            <p>Connecting an ecommerce store is one of the most important onboarding actions customers take before they get value from Omnisend. Without it, they can’t use important features like Automations or import their existing contacts.</p>
+            <h3>Business problem</h3>
+            <p>The <span class="term" data-n="1">store connection rate</span> had been stagnating and had even started to fall.<span class="sidenote" role="note" data-n="1">The share of new customers who connected their store.</span></p>
+            <h3>Solution</h3>
+            <p>Streamline and personalise the store connection flow based on the customer’s store platform.</p>
+          </div>
+          <div class="step-media">
+            <blockquote class="stage-quote plain"><p>Without a connected store, customers can’t use Automations or import their contacts.</p></blockquote>
+          </div>
+        </section>
 
-        <h2>Design considerations</h2>
-        <p>We focused on three principles.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Design considerations</h2>
+            <p>We focused on three principles.</p>
+            <p class="overline">Principle one</p>
+            <h3>Use what we already know about the user</h3>
+            <p>To reduce friction, we could use data collected at registration, such as the store URL and the platform people selected themselves.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/store-connection/01-registration-data.png" alt="Registration form where customers enter their store URL and platform" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/store-connection/01-registration-data.png</div>
+              <figcaption>Customers already provide their store URL and platform at registration.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h3>Use what we already know about the user</h3>
-        <p>To reduce friction, we could use data collected at registration, such as the store URL and the platform people selected themselves.</p>
-        <figure class="shot wide">
-          <img src="../images/store-connection/01-registration-data.png" alt="Registration form where customers enter their store URL and platform" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/store-connection/01-registration-data.png</div>
-          <figcaption>Customers already provide their store URL and platform at registration.</figcaption>
-        </figure>
-        <p>After weighing the trade-offs, we started with self-reported data. Internal data showed it was about 80% accurate: not perfect, but enough at this stage. It let us move quickly and validate core assumptions without getting blocked by the technical complexity of detecting platforms.</p>
+        <section class="step">
+          <div class="step-text">
+            <p>After weighing the trade-offs, we started with self-reported data. Internal data showed it was about 80% accurate: not perfect, but enough at this stage. It let us move quickly and validate core assumptions without getting blocked by the technical complexity of detecting platforms.</p>
+          </div>
+          <div class="step-media">
+            <div class="stage-number">
+              <span class="big">80%</span>
+              <p>About this share of self-reported platforms were accurate</p>
+            </div>
+          </div>
+        </section>
 
-        <h3>Keep the store connection short and simple</h3>
-        <p>A shorter setup means less drop-off. Once we know the customer’s ecommerce platform, we can skip the manual selection step and make the flow much shorter.</p>
-        <figure class="shot wide">
-          <img src="../images/store-connection/02-flow-comparison.png" alt="The new and existing Shopify store connection flows compared" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/store-connection/02-flow-comparison.png</div>
-          <figcaption>Preselecting the platform makes the flow much shorter: the new and existing Shopify flows compared.</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <p class="overline">Principle two</p>
+            <h3>Keep the store connection short and simple</h3>
+            <p>A shorter setup means less drop-off. Once we know the customer’s ecommerce platform, we can skip the manual selection step and make the flow much shorter.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/store-connection/02-flow-comparison.png" alt="The new and existing Shopify store connection flows compared" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/store-connection/02-flow-comparison.png</div>
+              <figcaption>Preselecting the platform makes the flow much shorter: the new and existing Shopify flows compared.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h3>Lean on brand recognition</h3>
-        <p>Familiarity builds trust. The interface used each platform’s name, logo and brand colours, so customers could recognise their platform and continue with confidence. The copy explained the benefits of connecting a store and reassured people it would take just one minute.</p>
-        <figure class="shot wide">
-          <img src="../images/store-connection/03-shopify-entry-point.png" alt="The Shopify store connection entry point in the dashboard" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add image: images/store-connection/03-shopify-entry-point.png</div>
-          <figcaption>The Shopify store connection entry point in the dashboard.</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <p class="overline">Principle three</p>
+            <h3>Lean on brand recognition</h3>
+            <p>Familiarity builds trust. The interface used each platform’s name, logo and brand colours, so customers could recognise their platform and continue with confidence. The copy explained the benefits of connecting a store and reassured people it would take just one minute.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot">
+              <img src="../images/store-connection/03-shopify-entry-point.png" alt="The Shopify store connection entry point in the dashboard" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+              <div class="shot-placeholder" aria-hidden="true">Add image: images/store-connection/03-shopify-entry-point.png</div>
+              <figcaption>The Shopify store connection entry point in the dashboard.</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h2>A/B test on Shopify</h2>
-        <p>We ran the update as an A/B test for new users connecting a Shopify store. Shopify is the most popular platform on Omnisend, and its traffic meant we’d get meaningful results quickly.</p>
-        <figure class="shot wide">
-          <img src="../images/store-connection/04-control-flow.gif" alt="User flow seen by the control group" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add GIF: images/store-connection/04-control-flow.gif</div>
-          <figcaption>The flow the control group saw.</figcaption>
-        </figure>
-        <figure class="shot wide">
-          <img src="../images/store-connection/05-experiment-flow.gif" alt="User flow seen by the experiment group" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-          <div class="shot-placeholder" aria-hidden="true">Add GIF: images/store-connection/05-experiment-flow.gif</div>
-          <figcaption>The flow the experiment group saw.</figcaption>
-        </figure>
+        <section class="step">
+          <div class="step-text">
+            <h2>A/B test on Shopify</h2>
+            <p>We ran the update as an A/B test for new users connecting a Shopify store. Shopify is the most popular platform on Omnisend, and its traffic meant we’d get meaningful results quickly.</p>
+          </div>
+          <div class="step-media">
+            <figure class="shot stack">
+              <video src="../images/store-connection/04-control-flow.mp4" muted playsinline preload="metadata" controls data-player aria-label="User flow seen by the control group" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></video>
+              <video src="../images/store-connection/05-experiment-flow.mp4" muted playsinline preload="metadata" controls data-player aria-label="User flow seen by the experiment group" onerror="this.remove()"></video>
+              <div class="shot-placeholder" aria-hidden="true">Add recordings: images/store-connection/04-control-flow.mp4 and 05-experiment-flow.mp4</div>
+              <figcaption>The flow the control group saw (first) and the flow the experiment group saw (second).</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <h2>Testing and interpreting results</h2>
-        <h3>An unexpected drop</h3>
-        <p>After launch, we saw a surprising drop in both click rate on the call to action and store connection rate for the test group.</p>
-        <h3>What the data was hiding</h3>
-        <p>Many users who didn’t click the Shopify-branded button had wrongly identified themselves as Shopify users. The personalised button likely put them off, because it looked like it was only for Shopify. In the control group, the same people clicked the generic “Connect store” button, then dropped off when they couldn’t find their actual platform.</p>
-        <h3>The result for the intended audience</h3>
-        <p>After removing users whose stores weren’t actually on Shopify, the impact on the intended audience became clear:</p>
-        <ul>
-          <li>Click rate on the call to action rose 15.6%.</li>
-          <li>Shopify store connection rate rose 7.2%.</li>
-        </ul>
-        <p>The personalised experience worked well for the people it was built for, and improved onboarding outcomes.</p>
+        <section class="step">
+          <div class="step-text">
+            <h2>Testing and interpreting results</h2>
+            <h3>An unexpected drop</h3>
+            <p>After launch, we saw a surprising drop in both click rate on the call to action and store connection rate for the test group.</p>
+            <h3>What the data was hiding</h3>
+            <p>Many users who didn’t click the Shopify-branded button had wrongly identified themselves as Shopify users. The personalised button likely put them off, because it looked like it was only for Shopify. In the control group, the same people clicked the generic “Connect store” button, then dropped off when they couldn’t find their actual platform.</p>
+          </div>
+          <div class="step-media">
+            <div class="statement">
+              <span class="label">What the data was hiding</span>
+              <p>Many people who ignored the Shopify-branded button weren’t on Shopify at all.</p>
+            </div>
+          </div>
+        </section>
 
-        <h2>What I’d do differently</h2>
-        <p>We reached this conclusion in a deeper analysis after the experiment had ended. Because the segment was defined after the fact, I treat these numbers as a strong signal rather than final proof.</p>
-        <p>The roughly 20% of wrong self-reported answers mattered more than we expected. Next time, I’d agree on the target audience before launch, and check the platform from the store URL instead of relying on self-reported data alone.</p>
+        <section class="step">
+          <div class="step-text">
+            <h3>The result for the intended audience</h3>
+            <p>After removing users whose stores weren’t actually on Shopify, the impact on the intended audience became clear:</p>
+            <ul>
+              <li>Click rate on the call to action rose 15.6%.</li>
+              <li>Shopify store connection rate rose 7.2%.</li>
+            </ul>
+            <p>The personalised experience worked well for the people it was built for, and improved onboarding outcomes.</p>
+          </div>
+          <div class="step-media">
+            <div class="stage-number">
+              <ul class="funnel deltas" aria-label="Results for customers actually on Shopify">
+                <li><span class="funnel-text"><span class="funnel-num">+15.6%</span><span class="funnel-label">click rate on the call to action</span></span></li>
+                <li><span class="funnel-text"><span class="funnel-num">+7.2%</span><span class="funnel-label">Shopify store connection rate</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="step">
+          <div class="step-text">
+            <h2>What I’d do differently</h2>
+            <p>We reached this conclusion in a deeper analysis after the experiment had ended. Because the segment was defined after the fact, I treat these numbers as a strong signal rather than final proof.</p>
+            <p>The roughly 20% of wrong self-reported answers mattered more than we expected. Next time, I’d agree on the target audience before launch, and check the platform from the store URL instead of relying on self-reported data alone.</p>
+          </div>
+          <div class="step-media">
+            <blockquote class="stage-quote plain"><p>The roughly 20% of wrong self-reported answers mattered more than we expected.</p></blockquote>
+          </div>
+        </section>
+
+        <section class="step">
+          <div class="step-text">
+            <h2>What this taught me</h2>
+            <ul>
+              <li><b>Personalisation cuts both ways.</b> A Shopify-branded button helped people on Shopify and turned away everyone wrongly sorted into that group.</li>
+              <li><b>A headline number can hide the real result.</b> The drop came from the wrong audience, not from the design.</li>
+              <li><b>Agree who the test is for before it starts.</b> Defining the segment afterwards turned a clear result into a strong signal.</li>
+            </ul>
+          </div>
+        </section>
       </div>
 
       <nav class="next-case" aria-label="Next case study">
