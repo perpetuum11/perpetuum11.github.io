@@ -1189,6 +1189,30 @@ body { line-height: 1.7; }
   .split .step-text:has(.challenges) > :not(.challenges) { max-width: var(--measure); }
 }
 
+/* A full-width quote above a full-width shot: quote first, then the shot */
+@media (min-width: 1200px) {
+  .split .prose .step:has(.pull-quote) .shot.full { grid-row: 3; }
+}
+
+/* Each challenge carries its decision underneath */
+.challenges .decision {
+  display: block;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dotted var(--line-soft);
+}
+.challenges .decision b { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+.challenges .decision-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
 /* Portrait recordings (phone screens): narrower, and short enough to stay in view */
 .shot.portrait { max-width: min(100%, 20rem); }
 .step-media .shot.portrait { margin-left: auto; margin-right: auto; }

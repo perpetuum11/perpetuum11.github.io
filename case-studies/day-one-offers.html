@@ -82,7 +82,7 @@
         <section class="step">
           <div class="step-text">
             <h2>Round one: offers as tasks in the onboarding checklist</h2>
-            <p>New customers already worked through an onboarding checklist of setup tasks. Instead of showing two banners on that page, I turned each offer into a task in the list. We A/B tested it against the existing version with two banners.</p>
+            <p>New customers already worked through an onboarding checklist of setup tasks. Instead of showing two banners on that page, I turned each offer into a task in the list. We A/B tested it against the existing version with two banners, and monitored onboarding checklist completion rate and VPN setup rate as <span class="term" data-n="6">counter metrics</span>.<span class="sidenote" role="note" data-n="6">Metrics watched to catch harm the main metric could hide, here whether the offers stopped people getting started.</span></p>
           </div>
           <div class="step-media group">
             <div class="group-item">
@@ -148,7 +148,9 @@
               <li><b>Introduce Dedicated IP in a few words.</b> <span class="term" data-n="4">Dedicated IP</span> only makes sense once you know Surfshark uses a shared IP by default. The copy had to explain that difference briefly.<span class="sidenote" role="note" data-n="4">With a <b>shared IP</b>, many VPN users appear online under the same address. A <b>dedicated IP</b> belongs to one customer only.</span></li>
               <li><b>Stay unintrusive.</b> In a sensitive flow, the offer couldn’t pressure or block anyone. Keeping the free option and moving on had to feel just as natural.</li>
             </ul>
+            
           </div>
+          <blockquote class="pull-quote"><p>Design solution: the upsell as part of the setup flow.</p></blockquote>
           <figure class="shot full duo">
             <img src="../images/day-one/04-before-after.png" width="2560" height="1600" alt="Setup step on desktop titled Select your VPN IP address type: Shared IP marked Already owned, next to Dedicated IP at €2.75 a month" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
             <img src="../images/day-one/setup-guide-mobile.png" width="880" height="1932" alt="The same setup step on mobile: Dedicated IP at €2.75 a month with a Get dedicated IP button, above Shared IP marked Already owned with a Use shared IP button" loading="lazy" onerror="this.remove()">
@@ -157,14 +159,16 @@
           </figure>
         </section>
 
+
         <section class="step">
           <div class="step-text">
-            <h2>Three teams, two worries</h2>
-            <p>The VPN, Legal and Pricing teams were involved. Two worries shaped the design.</p>
-            <h3>The VPN team</h3>
-            <p>Worried that putting the options side by side would make Shared IP, the option most customers use, look unsafe.</p>
-            <h3>Legal and I</h3>
-            <p>Shared a second worry: no one should feel tricked into buying Dedicated IP.</p>
+            <h2>Two teams, two worries</h2>
+            <p>We aligned with the VPN and Pricing teams. Two worries shaped the design.</p>
+            <h3>The VPN squad</h3>
+            <p>The team was excited about the new step, but I had a worry. Putting the two options side by side could make Shared IP, the default most customers use, look like the weaker choice. People who had just paid might feel regret and start doubting they’d bought a good product.</p>
+            <p>So I suggested bringing in the VPN squad. They shared the same concern, and together we settled on a couple of copy changes.</p>
+            <h3>No one should feel tricked</h3>
+            <p>My second worry was that no one should feel tricked into buying Dedicated IP.</p>
           </div>
           <div class="step-media">
             <figure class="shot">
@@ -175,41 +179,12 @@
           </div>
         </section>
 
-        <section class="step">
-          <div class="step-text">
-            <p>Instead of trading these off in review comments, I ran a workshop with the teams. We turned each worry into a design requirement and explored visual cues that answered it. After aligning with Legal and the VPN team, we rewrote the copy so that Shared IP, the free default, still read as a safe choice.</p>
-          </div>
-          <div class="step-media">
-            <figure class="shot">
-              <img src="../images/day-one/06-workshop-board.png" alt="The workshop board" loading="lazy" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
-              <div class="shot-placeholder" aria-hidden="true">Add image: images/day-one/06-workshop-board.png</div>
-              <figcaption>The workshop board where the teams agreed on visual cues.</figcaption>
-            </figure>
-          </div>
-        </section>
 
-        <section class="step is-final">
-          <div class="step-text">
-            <h3>Final design</h3>
-            <ul>
-              <li>During setup, people choose between Shared IP and Dedicated IP.</li>
-              <li>Shared IP is the free default, and its copy presents it as a safe choice.</li>
-              <li>Dedicated IP sits beside it as a paid option, explained by how it differs from what people already have.</li>
-              <li>Visual cues from the workshop keep the free option from looking like the risky one.</li>
-            </ul>
-          </div>
-          <div class="step-media">
-            <figure class="shot">
-              <img src="../images/day-one/04-before-after.png" width="2560" height="1600" alt="Setup step titled Select your VPN IP address type: Shared IP marked Already owned, next to Dedicated IP at €2.75 a month" loading="lazy">
-              <figcaption>The setup step: Shared IP, already owned and always available, next to Dedicated IP as a paid option. “Both options are private and secure.”</figcaption>
-            </figure>
-          </div>
-        </section>
 
         <section class="step">
           <div class="step-text">
             <h2>Results</h2>
-            <p>We ran an A/B test and compared billing per user in each group 7 days after signup. In the control group, people could buy Dedicated IP only from the onboarding checklist or the paywall. The variation got the new Dedicated IP step during setup. App download rate and VPN setup rate were the <span class="term" data-n="5">counter metrics</span>.<span class="sidenote" role="note" data-n="5">Metrics watched to catch harm the main metric could hide, here whether the extra step stopped people getting started.</span></p>
+            <p>We ran an A/B test and compared billing per user in each group 7 days after signup. In the control group, people could buy Dedicated IP only from the onboarding checklist or the paywall. The variation got the new Dedicated IP step during setup. App download rate and VPN setup rate were the counter metrics.</p>
           </div>
           <div class="step-media">
             <div class="stage-number">
