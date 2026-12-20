@@ -957,3 +957,56 @@ button.term[aria-expanded="true"] {
   text-align: center;
 }
 .lb-caption[hidden] { display: none; }
+
+/* ---------- More breathing room ---------- */
+:root {
+  --step-top: clamp(5rem, 9vh, 8rem);
+  --col-gap: clamp(1.75rem, 2.8vw, 3.5rem);
+}
+body { line-height: 1.7; }
+.prose p { margin-bottom: 1.5rem; }
+.prose ul, .prose ol { margin-bottom: 1.75rem; }
+.prose li { margin-bottom: 0.85rem; }
+.prose h2 { margin: 5.5rem 0 1.4rem; }
+.prose h2::before { margin-bottom: 1.1rem; }
+.prose h3 { margin: 3rem 0 0.9rem; }
+.prose .overline { margin-top: 3rem; margin-bottom: 0.6rem; }
+.statement { margin: 2rem 0 2.25rem; padding: 1.4rem 1.5rem 1.5rem; }
+.case-header { padding: 4rem 0 5rem; }
+.standfirst { margin-top: 2rem; }
+.facts { margin-top: 3.5rem; padding-top: 1.25rem; }
+.in-short { margin-top: 2.5rem; }
+.in-short > div { padding: 1.35rem 0; }
+.shot figcaption { margin-top: 1rem; }
+.step-media { margin: 2.5rem 0 3.5rem; }
+.next-case { margin-top: 8rem; }
+.section-title { margin: 7rem 0 2rem; }
+.work-item { padding: 2.75rem 0; }
+@media (min-width: 1200px) {
+  .split .step-text { padding-bottom: 5.5rem; }
+  .split .step-media { margin-bottom: 5.5rem; }
+  .split .step:not(:has(h2)) .step-text { padding-top: 2rem; }
+  .split .step:not(:has(h2)) .step-media { margin-top: 2rem; }
+  .split .prose .pull-quote { padding: 4rem 0 4.5rem; }
+  .split .step:has(.pull-quote) + .step:not(:has(h2)) .step-text { padding-top: 5rem; }
+  .split .step:has(.pull-quote) + .step:not(:has(h2)) .step-media { margin-top: 5rem; }
+  .split .prose .step.is-final { padding: 3rem 3rem 1rem; margin: 3rem 0 5rem; }
+  .split .step.is-final .step-text { padding-top: 0; padding-bottom: 2rem; }
+  .split .step.is-final .step-media { margin-top: 0; margin-bottom: 2rem; }
+  .intro { padding-top: clamp(4rem, 9vw, 8rem); }
+}
+
+/* ---------- Subtle fade-in for text (assets/notes.js adds .fade) ---------- */
+.fade {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fade { opacity: 1; transform: none; transition: none; }
+}
+@media (min-width: 1200px) {
+  /* A step with a full-width quote below its text: the text must not stick over the quote */
+  .split .prose .step:has(.pull-quote) .step-text { position: static; padding-bottom: 3rem; }
+}

@@ -275,3 +275,19 @@
   });
   window.addEventListener('resize', place);
 })();
+
+// Subtle fade-in: text blocks ease in as they reach the screen.
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  const sel = '.case-header > *, .intro-text > *, .prose h2, .prose h3, .prose .overline, .prose p, .prose ul, .prose ol, .prose blockquote, .prose .statement, .section-title, .work-list li, .about p, .next-case';
+  const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest('.sidenote, .statement p, blockquote p, li p, .lightbox'));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -6% 0px' });
+  for (const el of els) { el.classList.add('fade'); io.observe(el); }
+})();
