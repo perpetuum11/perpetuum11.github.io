@@ -1,3 +1,41 @@
+// Before/after comparison: drag anywhere on the image, or use the arrow keys on the range input.
+// Used for the sliders on the page and for their copies in the lightbox.
+function initCompare(frame) {
+  const range = frame.querySelector('.compare-range');
+  if (!range || frame.dataset.ready) return;
+  frame.dataset.ready = '1';
+  const leftLabel = frame.querySelector('.compare-left');
+  const rightLabel = frame.querySelector('.compare-right');
+  const set = () => {
+    frame.style.setProperty('--pos', `${range.value}%`);
+    // A label fades out once the line reaches it
+    const x = (range.value / 100) * frame.clientWidth;
+    if (leftLabel) leftLabel.classList.toggle('is-covered', x < leftLabel.offsetLeft + leftLabel.offsetWidth);
+    if (rightLabel) rightLabel.classList.toggle('is-covered', x > rightLabel.offsetLeft);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(frame);
+  else window.addEventListener('resize', set);
+  const fromPointer = (e) => {
+    const r = frame.getBoundingClientRect();
+    const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+    range.value = Math.round(pct);
+    set();
+  };
+  let dragging = false;
+  frame.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    frame.setPointerCapture(e.pointerId);
+    // On touch, wait for a sideways move so a vertical scroll doesn't jump the line
+    if (e.pointerType !== 'touch') fromPointer(e);
+  });
+  frame.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+  const stop = () => { dragging = false; };
+  frame.addEventListener('pointerup', stop);
+  frame.addEventListener('pointercancel', stop);
+  range.addEventListener('input', set);
+  set();
+}
+
 // Recordings never play by themselves. Each has a play/pause button; starting one
 // pauses any other. Without JavaScript the videos keep their native controls.
 (() => {
@@ -60,15 +98,11 @@
     if (fig.classList.contains('is-missing')) continue;
     const frame = fig.querySelector('.compare-frame');
     if (frame) {
-      // The slider's two screenshots open as a pair: experiment first
-      const top = frame.querySelector('.compare-top');
-      const base = [...frame.querySelectorAll('img')].find((im) => im !== top);
+      // The slider opens in the lightbox as a larger slider
       const first = items.length;
       const leftName = (frame.querySelector('.compare-left')?.textContent || 'Before').trim();
       const rightName = (frame.querySelector('.compare-right')?.textContent || 'After').trim();
-      for (const [im, name] of [[top, leftName], [base, rightName]]) {
-        if (im) items.push({ type: 'img', src: im.currentSrc || im.src, alt: im.alt, caption: `${name}: ${im.alt.replace(/^[^:]+:\s*/, '')}` });
-      }
+      items.push({ type: 'compare', frame, alt: `${leftName} and ${rightName} comparison`, caption: captionOf(frame) });
       zoomButton(frame, first, `${leftName.toLowerCase()} and ${rightName.toLowerCase()} screenshots`);
       continue;
     }
@@ -128,6 +162,25 @@
     const it = items[at];
     media.textContent = '';
     let el;
+    if (it.type === 'compare') {
+      el = it.frame.cloneNode(true);
+      el.querySelector('.zoom-btn')?.remove();
+      delete el.dataset.ready;
+      const top = el.querySelector('.compare-top');
+      const base = [...el.querySelectorAll('img')].find((im) => im !== top);
+      const w = Number(base?.getAttribute('width')) || 16;
+      const h = Number(base?.getAttribute('height')) || 10;
+      el.style.setProperty('--ar', w / h);
+      for (const im of el.querySelectorAll('img')) im.loading = 'eager';
+      el.querySelector('.compare-range').value = it.frame.querySelector('.compare-range').value;
+      media.append(el);
+      initCompare(el);
+      caption.textContent = it.caption;
+      caption.hidden = !it.caption;
+      const L0 = live();
+      count.textContent = `${L0.indexOf(at) + 1} / ${L0.length}`;
+      return;
+    }
     if (it.type === 'img') {
       el = document.createElement('img');
       el.src = it.src;
@@ -171,47 +224,15 @@
     if (e.target === dlg || e.target.classList.contains('lb-figure') || e.target.classList.contains('lb-media')) close();
   });
   dlg.addEventListener('keydown', (e) => {
+    // Arrow keys on a focused slider move its line, not the lightbox
+    if (e.target.classList && e.target.classList.contains('compare-range')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   });
 })();
 
-// Before/after comparison: drag anywhere on the image, or use the arrow keys on the range input.
-(() => {
-  for (const frame of document.querySelectorAll('.compare-frame')) {
-    const range = frame.querySelector('.compare-range');
-    if (!range) continue;
-    const leftLabel = frame.querySelector('.compare-left');
-    const rightLabel = frame.querySelector('.compare-right');
-    const set = () => {
-      frame.style.setProperty('--pos', `${range.value}%`);
-      // A label fades out once the line reaches it
-      const x = (range.value / 100) * frame.clientWidth;
-      if (leftLabel) leftLabel.classList.toggle('is-covered', x < leftLabel.offsetLeft + leftLabel.offsetWidth);
-      if (rightLabel) rightLabel.classList.toggle('is-covered', x > rightLabel.offsetLeft);
-    };
-    window.addEventListener('resize', set);
-    const fromPointer = (e) => {
-      const r = frame.getBoundingClientRect();
-      const pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
-      range.value = Math.round(pct);
-      set();
-    };
-    let dragging = false;
-    frame.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      frame.setPointerCapture(e.pointerId);
-      // On touch, wait for a sideways move so a vertical scroll doesn't jump the line
-      if (e.pointerType !== 'touch') fromPointer(e);
-    });
-    frame.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
-    const stop = () => { dragging = false; };
-    frame.addEventListener('pointerup', stop);
-    frame.addEventListener('pointercancel', stop);
-    range.addEventListener('input', set);
-    set();
-  }
-})();
+// Sliders on the page
+for (const frame of document.querySelectorAll('.compare-frame')) initCompare(frame);
 
 // Click-to-reveal notes.
 // A term marked <span class="term" data-n="1"> becomes a button. Clicking it opens

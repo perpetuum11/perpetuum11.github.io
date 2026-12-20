@@ -1000,6 +1000,32 @@ button.term[aria-expanded="true"] {
   height: auto;
   background: var(--wash);
 }
+/* A comparison slider in the lightbox: as large as fits, keeping its shape */
+.lb-media {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb-media .compare-frame {
+  flex: none;
+  width: min(100cqw, 100cqh * var(--ar, 1.6));
+  aspect-ratio: var(--ar, 1.6);
+}
+.lb-media .compare-frame img {
+  position: static;
+  inset: auto;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+.lb-media .compare-frame .compare-top {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
 .lb-caption {
   flex: none;
   max-width: 44rem;
@@ -1218,6 +1244,27 @@ body { line-height: 1.7; }
 .step-media .shot.portrait { margin-left: auto; margin-right: auto; }
 @media (min-width: 1200px) {
   .split .step-media .shot.portrait { max-width: min(100%, 21rem, calc((100svh - 11rem) * 0.472)); }
+}
+
+/* Case header: company, role and platform sit to the right of the title on wide screens */
+@media (min-width: 1200px) {
+  .split .case-header {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+  .split .case-header > * { grid-column: 1 / span 4; }
+  .split .case-header h1 { grid-row: 1; }
+  .split .case-header .standfirst { grid-row: 2; }
+  .split .case-header .facts {
+    grid-column: 5 / span 4;
+    grid-row: 1 / span 2;
+    margin-top: 0.6rem;
+  }
+  .split .case-header .in-short { grid-column: 1 / -1; max-width: 64rem; }
+  .split .case-header .facts.is-left { grid-column: 1 / span 4; grid-row: auto; margin-top: 3.5rem; }
 }
 
 /* Desktop and mobile versions of one screen, side by side at the same height.
